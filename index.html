@@ -139,8 +139,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #gallery{display:flex;flex-wrap:wrap;gap:11px;min-height:76px}
 .gi{position:relative;width:118px;height:82px;border-radius:12px;border:1px solid var(--ln);overflow:hidden;background:linear-gradient(160deg,#0d3a63,#082444)}
 .gi.live{border-color:var(--am)}
+.gi.remote{border-color:rgba(168,232,48,.55)}
 .gi img{width:100%;height:100%;object-fit:contain;padding:6px 6px 19px}
 .tagm{position:absolute;left:5px;top:5px;padding:2px 7px;border-radius:999px;font-size:9px;font-weight:900;background:rgba(5,16,32,.82);border:1px solid var(--ln);color:var(--cy)}
+.gi.remote .tagm{color:var(--li);border-color:rgba(168,232,48,.45)}
 .gt{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:3px;background:rgba(4,12,26,.74)}
 .gt button{width:26px;height:19px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--ln);color:var(--dim)}
 .gt svg{width:11px;height:11px}
@@ -159,7 +161,11 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
 .score svg{width:19px;height:19px}
 .score.pop{animation:sp .34s}
 @keyframes sp{0%{transform:translateX(-50%) scale(1)}42%{transform:translateX(-50%) scale(1.24)}100%{transform:translateX(-50%) scale(1)}}
-#combo{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top) + var(--tgt,0px));transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:rgba(255,61,143,.2);border:1px solid rgba(255,61,143,.55);color:#ff9dc4;font-weight:900;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;z-index:2}
+#timePill{position:absolute;left:50%;top:calc(56px + env(safe-area-inset-top) + var(--tgt,0px));transform:translateX(-50%);display:flex;gap:7px;align-items:center;padding:6px 15px;border-radius:999px;background:rgba(5,16,32,.7);border:1px solid rgba(37,213,255,.4);font-weight:900;font-size:15px;color:var(--cy);z-index:2;pointer-events:none}
+#timePill svg{width:16px;height:16px}
+#timePill.hot{color:#ffb3c4;border-color:rgba(255,45,85,.65);animation:tp .5s infinite alternate}
+@keyframes tp{to{transform:translateX(-50%) scale(1.09)}}
+#combo{position:absolute;left:50%;top:calc(94px + env(safe-area-inset-top) + var(--tgt,0px));transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:rgba(255,61,143,.2);border:1px solid rgba(255,61,143,.55);color:#ff9dc4;font-weight:900;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;z-index:2}
 #combo.show{opacity:1}
 .hr{margin-left:auto}
 #exit{width:50px;height:50px}
@@ -168,7 +174,7 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
 #exit .rb{stroke:rgba(125,190,255,.2)}
 #exit .rf{stroke:var(--cy);stroke-linecap:round;stroke-dasharray:138;stroke-dashoffset:138}
 #exit .hl{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;color:var(--dim)}
-#bossBar{position:absolute;left:50%;top:calc(84px + env(safe-area-inset-top) + var(--tgt,0px));transform:translateX(-50%);width:min(420px,86vw);pointer-events:none;z-index:2}
+#bossBar{position:absolute;left:50%;top:calc(122px + env(safe-area-inset-top) + var(--tgt,0px));transform:translateX(-50%);width:min(420px,86vw);pointer-events:none;z-index:2}
 .bossName{display:flex;gap:8px;justify-content:center;font-size:15px;font-weight:900;letter-spacing:.16em;color:var(--go);text-shadow:0 2px 10px #000;margin-bottom:5px}
 .bossName i{color:var(--rd);font-style:normal}
 .hpTrack{height:12px;border-radius:8px;background:rgba(4,12,26,.8);border:1px solid rgba(255,45,85,.5);overflow:hidden}
@@ -184,6 +190,7 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
 .frow{padding:6px 12px;border-radius:999px;background:rgba(5,16,32,.72);border:1px solid var(--ln);font-size:11.5px;font-weight:800}
 .frow.boss{border-color:rgba(255,45,85,.6);color:#ffb3c4}
 .frow.gold{border-color:rgba(255,215,106,.6);color:var(--go)}
+.frow.fish{border-color:rgba(168,232,48,.55);color:#d3ff8a}
 #banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6) skewX(-9deg);z-index:4;pointer-events:none;opacity:0;text-align:center}
 #banner.show{animation:bn 2.1s cubic-bezier(.2,.9,.2,1) forwards}
 @keyframes bn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) skewX(-16deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.12) skewX(-9deg)}22%{transform:translate(-50%,-50%) scale(1) skewX(-9deg)}78%{opacity:1;transform:translate(-50%,-50%) scale(1) skewX(-9deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.16) skewX(-9deg)}}
@@ -196,6 +203,23 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
 .vc h3{font-size:30px;font-weight:900;letter-spacing:.1em;color:var(--cy);margin-bottom:6px}
 .vc p{color:var(--dim);font-weight:700;font-size:13px;margin-bottom:16px}
 .vrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#results{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(3,9,20,.82);backdrop-filter:blur(8px)}
+#cfz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rc{position:relative;text-align:center;padding:26px 28px;border-radius:24px;background:rgba(7,22,44,.95);border:1px solid rgba(255,215,106,.45);max-width:min(94vw,470px);max-height:86vh;overflow-y:auto;box-shadow:0 20px 70px rgba(0,0,0,.6);scrollbar-color:#1e9ed8 #05101f}
+.rc::-webkit-scrollbar{width:8px}
+.rtitle{font-size:14px;font-weight:900;letter-spacing:.3em;color:var(--dim)}
+#winLine{font-size:clamp(24px,6vw,34px);font-weight:900;color:var(--go);margin:8px 0 2px;text-shadow:0 3px 16px rgba(255,215,106,.35);word-break:break-word}
+#winSub{font-size:13px;font-weight:800;color:var(--dim);margin-bottom:14px}
+#podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:6px 0 16px}
+.pod{width:88px;min-width:0;border-radius:12px 12px 6px 6px;padding:8px 6px 10px;background:linear-gradient(180deg,rgba(37,213,255,.14),rgba(37,213,255,.03));border:1px solid var(--ln)}
+.pod .pl{font-size:19px;line-height:1}
+.pod .pn{font-size:11.5px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.pod .ps{font-size:17px;font-weight:900;color:var(--cy)}
+.pod .bar{height:var(--bh,40px);border-radius:8px 8px 4px 4px;margin-top:6px;background:linear-gradient(180deg,var(--pc,#25d5ff),rgba(4,12,26,0))}
+.pod.p1{background:linear-gradient(180deg,rgba(255,215,106,.26),rgba(255,194,51,.05));border-color:rgba(255,215,106,.6);order:2}
+.pod.p1 .ps{color:var(--go)}
+.pod.p2{order:1}.pod.p3{order:3}
+#standings{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;text-align:left}
 #toasts{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,430px)}
 .toast{pointer-events:auto;display:flex;gap:10px;align-items:center;width:100%;padding:12px 16px;border-radius:14px;background:rgba(7,20,40,.96);border:1px solid var(--ln);border-left:4px solid var(--cy);font-weight:800;font-size:13px}
 .toast.ok{border-left-color:var(--ok)}.toast.warn{border-left-color:var(--am)}.toast.bad{border-left-color:var(--bad)}
@@ -239,12 +263,12 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
           <button class="btn gh" id="rndBtn">Случайно</button>
           <button class="btn gh" id="rstBtn">Сброс</button>
         </div>
-        <p class="note">Рыбка <b>+1</b> · удар по боссу <b>+5</b> · добивание <b>+50</b> и взрыв на весь экран. Серия пинков множит очки до <b>×5</b>. Выход — удержать кнопку справа сверху 1 сек или <b>Esc</b>.</p>
+        <p class="note">Рыбка <b>+1</b> · удар по боссу <b>+5</b> · добивание <b>+50</b> и взрыв на весь экран. Серия пинков множит очки до <b>×5</b>. Раунд по таймеру — в конце <b>победитель</b>. Выход — удержать кнопку справа сверху 1 сек или <b>Esc</b>.</p>
       </section>
 
       <section class="panel" id="room" style="--acc:var(--li)">
         <div class="ph"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.6"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M15.5 19c0-2.4 1.2-3.6 3-3.6s2.5 1.2 2.5 3.6"/></svg></div>
-          <div><div class="kk">Общая охота · без сервера</div><h2>Комната друзей</h2><p class="sub">Соединение напрямую между устройствами (P2P) через публичные релеи. Свой сервер не нужен. Видно, кто пнул и у кого сколько очков.</p></div></div>
+          <div><div class="kk">Общая охота · без сервера</div><h2>Комната друзей</h2><p class="sub">Соединение напрямую между устройствами (P2P) через публичные релеи. Общий босс, общий таймер, а созданные рыбки и фото-босс автоматически появляются у всех в комнате.</p></div></div>
         <div class="lbl">Твоё имя и цвет пинка</div>
         <div class="row"><input class="field" id="nick" maxlength="16" placeholder="Имя охотника"><div class="pal" id="myPal"></div></div>
         <div class="lbl">Код комнаты</div>
@@ -268,6 +292,11 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
       <section class="panel" id="set" style="--acc:var(--am)">
         <div class="ph"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/></svg></div>
           <div><div class="kk">Параметры арены</div><h2>Настройки охоты</h2></div></div>
+        <div class="ctrl" style="--c:var(--cy);--s1:var(--te);--s2:var(--cy)">
+          <div class="ct"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><div><div class="cn">Время раунда</div><div class="cd">В конце — победитель по очкам</div></div><span class="cv" id="vT">2:00</span></div>
+          <div class="cr"><input type="range" id="rT" min="0" max="600" step="15" value="120"></div>
+          <div class="sc"><span>∞ без таймера</span><span>10 мин</span></div>
+        </div>
         <div class="ctrl" style="--c:var(--cy);--s1:var(--cy);--s2:var(--te)">
           <div class="ct"><div class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12l4-4v2.6C8 7 14 6.5 18.5 9.5c1 .8 1 3.2 0 4C14 16.5 8 16 6 13.4V16z"/></svg></div><div><div class="cn">Количество рыбок</div><div class="cd">Плотность добычи</div></div><span class="cv" id="vN">8</span></div>
           <div class="cr"><button class="st" id="nMinus">−</button><input type="range" id="rN" min="1" max="24" step="1" value="8"><button class="st" id="nPlus">+</button></div>
@@ -305,6 +334,7 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
           <label class="sw"><input type="checkbox" id="tBoss" checked><span class="kn"></span><span class="swl">Босс на арене</span></label>
           <label class="sw"><input type="checkbox" id="tEsc" checked><span class="kn"></span><span class="swl">Улетают за край</span></label>
           <label class="sw"><input type="checkbox" id="tCus" checked><span class="kn"></span><span class="swl">Мои рыбки в стае</span></label>
+          <label class="sw"><input type="checkbox" id="tSync" checked><span class="kn"></span><span class="swl">Рыбки и босс — общие в комнате</span></label>
           <label class="sw"><input type="checkbox" id="tSnd" checked><span class="kn"></span><span class="swl">Звук и взрывы</span></label>
         </div>
       </section>
@@ -313,9 +343,13 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
     <div class="col colR">
       <section class="panel" id="photo" style="--acc:var(--mg)">
         <div class="ph"><div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
-          <div><div class="kk">Фото → рыбка</div><h2>Сфоткай добычу</h2><p class="sub">Редактор сам найдёт рыбку, обведёт контур, уберёт фон и добавит в стаю.</p></div></div>
+          <div><div class="kk">Фото → рыбка или босс</div><h2>Сфоткай добычу</h2><p class="sub">Редактор сам найдёт объект, обведёт контур и уберёт фон. Цель выбери ниже: рыбка в стаю — или новый босс в короне.</p></div></div>
+        <div class="tb" style="margin-bottom:12px">
+          <button class="btn gh on" id="tgtFish">🐟 В стаю</button>
+          <button class="btn gh" id="tgtBoss">👑 Сделать боссом</button>
+        </div>
         <div class="drop" id="drop">
-          <p>Сфоткай игрушечную рыбку на однотонном фоне — так контур ровнее. Можно перетащить файл сюда.</p>
+          <p>Сфоткай игрушку на однотонном фоне — так контур ровнее. Можно перетащить файл сюда.</p>
           <div class="row" style="justify-content:center">
             <button class="btn pri sm" id="shotBtn">Сделать фото</button>
             <button class="btn gh" id="fileBtn">Из галереи</button>
@@ -324,13 +358,18 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
           <input type="file" id="fileShot" accept="image/*" capture="environment" hidden>
           <input type="file" id="filePick" accept="image/*" hidden>
         </div>
+        <div class="prow" id="bossCard" style="margin-top:12px">
+          <span class="pdot" style="background:var(--rd)"></span>
+          <span class="pname" id="bossName">Босс: ЛЕВИАФАН · стандартный</span>
+          <button class="btn gh" id="bossReset" style="margin-left:auto;padding:6px 12px;font-size:11px" hidden>Вернуть стандартного</button>
+        </div>
         <div class="views">
           <div class="view"><canvas id="srcView"></canvas><span class="vl">Контур</span></div>
           <div class="view"><canvas id="swimView"></canvas><span class="vl">Как плавает</span></div>
         </div>
         <div id="traceTools" hidden>
           <div class="ctrl" style="--c:var(--cy);--s1:var(--cy);--s2:var(--te)">
-            <div class="ct"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg></div><div><div class="cn">Чувствительность</div><div class="cd">Что считать рыбкой</div></div><span class="cv" id="vThr">40</span></div>
+            <div class="ct"><div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg></div><div><div class="cn">Чувствительность</div><div class="cd">Что считать объектом</div></div><span class="cv" id="vThr">40</span></div>
             <div class="cr"><input type="range" id="rThr" min="8" max="120" step="1" value="40"></div>
           </div>
           <div class="ctrl" style="--c:var(--li);--s1:var(--te);--s2:var(--li)">
@@ -351,7 +390,7 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
           <div class="tgs"><label class="sw"><input type="checkbox" id="tRot" checked><span class="kn"></span><span class="swl">Автоповорот</span></label><label class="sw"><input type="checkbox" id="tEye"><span class="kn"></span><span class="swl">Мультяшный глаз</span></label></div>
           <div class="tb" style="margin-top:14px"><button class="btn gh" id="flipBtn">Развернуть</button><button class="btn gh" id="retraceBtn">Пересканировать</button><button class="btn gh" id="toPadBtn">Дорисовать</button><button class="btn gh" id="dropPhotoBtn">Убрать</button></div>
           <div class="sv"><button class="btn pri md" id="addPhotoBtn">Добавить копию в стаю</button></div>
-          <p class="note" id="photoNote">Фото-рыбка уже плавает — ползунки меняют её на лету.</p>
+          <p class="note" id="photoNote">Ползунки меняют вырезку на лету.</p>
         </div>
       </section>
 
@@ -374,10 +413,10 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
 
   <section class="panel" id="gal" style="--acc:var(--te);margin-top:16px">
     <div class="ph"><div class="pi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 12l4-4v2.6C8 7 14 6.5 18.5 9.5c1 .8 1 3.2 0 4C14 16.5 8 16 6 13.4V16z"/><circle cx="16" cy="10.8" r="1" fill="#06121f"/></svg></div>
-      <div><div class="kk">Коллекция</div><h2>Мои рыбки <span class="ptag" id="galN" style="margin-left:8px">0/10</span></h2><p class="sub">«PNG другу» отправляет рыбку в чат — друг жмёт «Из галереи», и она оживает у него.</p></div></div>
+      <div><div class="kk">Коллекция</div><h2>Мои рыбки <span class="ptag" id="galN" style="margin-left:8px">0/10</span></h2><p class="sub">В комнате новые рыбки улетают всем участникам и появляются у них в стае. Рыбки друзей помечены именем автора.</p></div></div>
     <div id="gallery"></div>
   </section>
-  <footer>Пинки, босс и взрывы считаются на устройстве · соединение P2P, свой сервер не нужен · фото никуда не отправляются 🐾</footer>
+  <footer>Пинки, босс и взрывы считаются на устройстве · соединение P2P, свой сервер не нужен · фото никуда не отправляются, кроме участников твоей комнаты 🐾</footer>
 </main>
 
 <div id="game" hidden>
@@ -389,13 +428,25 @@ footer{position:relative;z-index:1;text-align:center;padding:20px 16px 42px;colo
     <div class="score" id="scorePill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 16h13l4-3-2-3h-6l-2-3H6l1 3H3z"/><path d="M3 18h18v2H3z"/></svg><span id="scoreN">0</span></div>
     <div class="hr"><button class="hb" id="exit"><svg class="ring" viewBox="0 0 50 50"><circle class="rb" cx="25" cy="25" r="22"/><circle class="rf" id="ringF" cx="25" cy="25" r="22"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span class="hl">держи</span></button></div>
   </div>
+  <div id="timePill" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="timeN">2:00</span></div>
   <div id="combo">СЕРИЯ ×2</div>
-  <div id="bossBar"><div class="bossName"><i>◆</i><span>ЛЕВИАФАН</span><i>◆</i></div><div class="hpTrack"><div class="hpFill" id="hpFill"></div></div><div class="hpTxt" id="hpTxt">6 / 6</div></div>
+  <div id="bossBar"><div class="bossName"><i>◆</i><span id="bossTitle">ЛЕВИАФАН</span><i>◆</i></div><div class="hpTrack"><div class="hpFill" id="hpFill"></div></div><div class="hpTxt" id="hpTxt">6 / 6</div></div>
   <div id="roster"></div>
   <div id="feed"></div>
   <div id="banner"><div id="banT">БАБАХ!</div><div id="banS">БОСС ПОВЕРЖЕН</div></div>
   <div id="hint">👟 Пни рыбку · босс даёт +50 и взрыв</div>
   <div id="veil" hidden><div class="vc"><h3>ПАУЗА</h3><p>Арена замерла, босс ждёт</p><div class="vrow"><button class="btn pri md" id="resumeBtn">Продолжить</button><button class="btn gh md" id="veilExit">В настройки</button></div></div></div>
+  <div id="results" hidden>
+    <canvas id="cfz"></canvas>
+    <div class="rc">
+      <div class="rtitle">РАУНД ОКОНЧЕН</div>
+      <div id="winLine">🏆 Победитель</div>
+      <div id="winSub">по очкам за раунд</div>
+      <div id="podium"></div>
+      <div id="standings"></div>
+      <div class="vrow"><button class="btn pri md" id="againBtn">Ещё раунд</button><button class="btn gh md" id="resExit">В настройки</button></div>
+    </div>
+  </div>
 </div>
 <div id="toasts"></div>
 
@@ -413,7 +464,7 @@ window.addEventListener('unhandledrejection', function (e) {
   if (b && b.hidden) { bootFail('СЕТЬ: ' + ((e.reason && e.reason.message) || 'модуль не загрузился')); }
 });
 setTimeout(function () {
-  if (!window.__ok) { bootFail('Скрипт не выполнился. Файл сохранён не полностью (нужны обе части) или открыт без JavaScript.'); }
+  if (!window.__ok) { bootFail('Скрипт не выполнился. Файл сохранён не полностью (нужны все три части подряд) или открыт без JavaScript.'); }
 }, 2500);
 </script>
 <script src="https://telegram.org/js/telegram-web-app.js" onerror="window.__noTG=1"></script>
@@ -437,6 +488,8 @@ setTimeout(function () {
   function num(v, d) { v = +v; return isFinite(v) ? v : d; }
   function safeName(v) { return String(v == null ? '' : v).replace(/[<>&"']/g, '').slice(0, 16) || 'Гость'; }
   function safeColor(v) { return /^#[0-9a-fA-F]{6}$/.test(String(v)) ? String(v) : '#25d5ff'; }
+  function fmtTime(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+  function genId(p) { return (p || 'f') + Date.now().toString(36) + '-' + rndi(1e6).toString(36); }
   function lighten(hex, k) {
     var h = String(hex).replace('#', '');
     if (h.length === 3) { h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; }
@@ -454,10 +507,10 @@ setTimeout(function () {
   }
 
   var MAXFISH = 10;
-  var DEF = { count: 8, react: 1.4, size: 1, chaos: 1, kick: 1, bossHP: 6, bossResp: 9, boss: true, escape: true, share: 50, useCustom: true, sound: true, guide: true, brush: 18, color: '#ff6b35', nick: '', myColor: '#ffc233', tgApp: '', best: 0, fishImgs: [], fishKind: [] };
+  var DEF = { count: 8, react: 1.4, size: 1, chaos: 1, kick: 1, bossHP: 6, bossResp: 9, boss: true, escape: true, share: 50, useCustom: true, syncFish: true, roundTime: 120, bossImg: '', sound: true, guide: true, brush: 18, color: '#ff6b35', nick: '', myColor: '#ffc233', tgApp: '', best: 0, fishImgs: [], fishKind: [], fishIds: [] };
   var C = Object.assign({}, DEF);
   try {
-    var raw = localStorage.getItem('catfish.v7') || localStorage.getItem('catfish.v6') || localStorage.getItem('catfish.v5');
+    var raw = localStorage.getItem('catfish.v8') || localStorage.getItem('catfish.v7') || localStorage.getItem('catfish.v6') || localStorage.getItem('catfish.v5');
     if (raw) {
       var o = JSON.parse(raw);
       if (o && typeof o === 'object') {
@@ -469,9 +522,12 @@ setTimeout(function () {
   } catch (e) { }
   if (!Array.isArray(C.fishImgs)) { C.fishImgs = []; }
   if (!Array.isArray(C.fishKind)) { C.fishKind = []; }
+  if (!Array.isArray(C.fishIds)) { C.fishIds = []; }
   C.fishImgs = C.fishImgs.filter(function (s) { return typeof s === 'string' && s.indexOf('data:image') === 0; }).slice(0, MAXFISH);
   while (C.fishKind.length < C.fishImgs.length) { C.fishKind.push('draw'); }
   C.fishKind.length = C.fishImgs.length;
+  while (C.fishIds.length < C.fishImgs.length) { C.fishIds.push(genId('f')); }
+  C.fishIds.length = C.fishImgs.length;
   C.count = clamp(Math.round(num(C.count, 8)), 1, 24);
   C.react = clamp(num(C.react, 1.4), 0.5, 3);
   C.size = clamp(num(C.size, 1), 0.7, 1.6);
@@ -481,15 +537,20 @@ setTimeout(function () {
   C.bossResp = clamp(Math.round(num(C.bossResp, 9)), 3, 20);
   C.share = clamp(Math.round(num(C.share, 50)), 0, 100);
   C.brush = clamp(Math.round(num(C.brush, 18)), 4, 44);
+  C.roundTime = clamp(Math.round(num(C.roundTime, 120)), 0, 600);
   C.best = Math.max(0, Math.round(num(C.best, 0)));
   C.nick = safeName(C.nick);
   C.myColor = safeColor(C.myColor);
   C.color = safeColor(C.color);
+  if (typeof C.bossImg !== 'string' || C.bossImg.indexOf('data:image') !== 0) { C.bossImg = ''; }
   if (!C.nick || C.nick === 'Гость') { C.nick = 'Охотник' + (10 + rndi(89)); }
+
+  /* Общий пул рыбок комнаты: заполняется сетевым модулем (часть 2) */
+  var SHARED = { fish: [], seen: {}, bossFrom: '' };
 
   var warned = false;
   function save() {
-    try { localStorage.setItem('catfish.v7', JSON.stringify(C)); }
+    try { localStorage.setItem('catfish.v8', JSON.stringify(C)); }
     catch (e) { if (!warned) { warned = true; toast('Память браузера заполнена — коллекция только до перезагрузки', 'warn'); } }
   }
 
@@ -584,6 +645,13 @@ setTimeout(function () {
       this.noise(0.22 * v, 700, 110, 0.7);
     },
     charge: function (v) { this.tone(0.16 * v, 180, 900, 0.7, 'sawtooth'); },
+    tick: function () { this.tone(0.09, 980, 740, 0.07, 'square'); },
+    fanfare: function (v) {
+      if (!this.ctx || this.muted) { return; }
+      var seq = [523.25, 659.25, 783.99, 1046.5], self = this;
+      seq.forEach(function (f, i) { setTimeout(function () { self.tone(0.2 * v, f, f * 1.01, 0.34, 'triangle'); }, i * 140); });
+      setTimeout(function () { self.tone(0.24 * v, 1318.5, 1318.5, 0.6, 'triangle'); self.noise(0.2 * v, 2400, 900, 0.5, 'highpass'); }, 620);
+    },
     click: function () { this.tone(0.08, 660, 990, 0.1, 'triangle'); },
     shutter: function () { this.noise(0.25, 3000, 1200, 0.08, 'highpass'); }
   };
@@ -655,6 +723,39 @@ setTimeout(function () {
   }
   function drawBoss(x, b, t) {
     var r = b.r, L = r * 2.5, H = r * 1.5;
+    /* Фото-босс: вырезка с короной, аурой и вспышкой при ударе */
+    var custom = C.bossImg ? getImg(C.bossImg) : null;
+    if (custom && custom.complete && custom.naturalWidth > 0) {
+      x.save(); x.translate(b.x, b.y);
+      var dir0 = Math.cos(b.heading) >= 0 ? 1 : -1;
+      x.rotate(dir0 > 0 ? b.heading : b.heading - Math.PI); x.scale(dir0, 1);
+      var rage0 = (b.hp / b.max) < 0.35;
+      x.globalCompositeOperation = 'lighter';
+      x.globalAlpha = 0.45 + 0.18 * Math.sin(t * 3) + (rage0 ? 0.16 : 0);
+      x.drawImage(REDG, -r * 2.7, -r * 2.7, r * 5.4, r * 5.4);
+      x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+      var wig0 = Math.sin(t * 2.4);
+      x.rotate(wig0 * 0.06); x.scale(1, 1 + wig0 * 0.04);
+      var dw = r * 4.4, dh = dw * custom.height / custom.width;
+      if (dh > r * 3.4) { dh = r * 3.4; dw = dh * custom.width / custom.height; }
+      x.drawImage(custom, -dw / 2, -dh / 2, dw, dh);
+      if (b.flash > 0) {
+        x.globalCompositeOperation = 'lighter';
+        x.globalAlpha = Math.min(1, b.flash * 2.6);
+        x.drawImage(FIRE, -dw * 0.7, -dh * 0.7, dw * 1.4, dh * 1.4);
+        x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+      }
+      var cw = r * 0.62, chh = r * 0.5, cx0 = 0, cy0 = -dh / 2 - r * 0.04;
+      x.fillStyle = '#ffd76a';
+      x.beginPath();
+      x.moveTo(cx0 - cw / 2, cy0); x.lineTo(cx0 - cw / 2, cy0 - chh * 0.6);
+      x.lineTo(cx0 - cw * 0.2, cy0 - chh * 0.25); x.lineTo(cx0, cy0 - chh);
+      x.lineTo(cx0 + cw * 0.2, cy0 - chh * 0.25); x.lineTo(cx0 + cw / 2, cy0 - chh * 0.6);
+      x.lineTo(cx0 + cw / 2, cy0); x.closePath(); x.fill();
+      x.fillStyle = '#ff2d55'; x.beginPath(); x.arc(cx0, cy0 - chh * 0.15, r * 0.08, 0, TAU); x.fill();
+      x.restore();
+      return;
+    }
     var wig = Math.sin(t * 2.4) * 0.3, b1 = wig * H * 0.14, b2 = wig * H * 0.3;
     var rage = (b.hp / b.max) < 0.35;
     x.save(); x.translate(b.x, b.y);
@@ -872,7 +973,16 @@ setTimeout(function () {
     vx.fillStyle = vg; vx.fillRect(0, 0, w, h);
     this.vig = vc;
   };
-  Engine.prototype.buildCustoms = function () { this.customs = C.fishImgs.map(getImg); this.assign(); if (!this.run) { this.render(); } };
+  Engine.prototype.buildCustoms = function () {
+    var urls = C.fishImgs.slice();
+    for (var i = 0; i < SHARED.fish.length && urls.length < 24; i++) {
+      var u = SHARED.fish[i].url;
+      if (urls.indexOf(u) < 0) { urls.push(u); }
+    }
+    this.customs = urls.map(getImg);
+    this.assign();
+    if (!this.run) { this.render(); }
+  };
   Engine.prototype.assign = function () {
     var n = this.fish.length, i;
     for (i = 0; i < n; i++) {
@@ -1413,7 +1523,7 @@ setTimeout(function () {
   };
   Engine.prototype.stop = function () { this.run = false; cancelAnimationFrame(this.raf); };
 
-/* ==== ЧАСТЬ 2 НАЧИНАЕТСЯ СЛЕДУЮЩЕЙ СТРОКОЙ ==== */
+/* ===== КОНЕЦ ЧАСТИ 1 · часть 2 начинается со строки «function Pad(canvas) {» ===== */
 function Pad(canvas) {
     this.cv = canvas; this.ctx = canvas.getContext('2d');
     this.W = 720; this.H = 420;
@@ -1508,7 +1618,8 @@ function Pad(canvas) {
     return c;
   };
 
-  var PT = { has: false, w: 0, h: 0, data: null, bg: [0, 0, 0], slot: -1, url: null, src: null, o: { thr: 40, sm: 2, gr: 1, ol: 6, col: '#25d5ff', style: 'photo', rot: true, eye: false, flip: false } };
+  /* ==== ФОТО-КОНВЕЙЕР · цель: рыбка в стаю или босс ==== */
+  var PT = { has: false, w: 0, h: 0, data: null, bg: [0, 0, 0], slot: -1, target: 'fish', url: null, src: null, o: { thr: 40, sm: 2, gr: 1, ol: 6, col: '#25d5ff', style: 'photo', rot: true, eye: false, flip: false } };
   var TB = { n: 0 };
   function tbuf(n) {
     if (TB.n !== n) {
@@ -1681,7 +1792,7 @@ function Pad(canvas) {
     for (i = 0; i < n; i++) { if (m[i]) { cnt++; } }
     if (cnt < 40) {
       PT.url = null; drawSrcView(null); swim.set(null);
-      $('#photoNote').textContent = 'Рыбка не нашлась — уменьши чувствительность или сфоткай на однотонном фоне.';
+      $('#photoNote').textContent = 'Объект не нашёлся — уменьши чувствительность или сфоткай на однотонном фоне.';
       return;
     }
     var edge = edgeOf(B, w, h), a = alphaFrom(B, w, h);
@@ -1728,19 +1839,22 @@ function Pad(canvas) {
       if (olw > 3) { var iw = Math.max(1, olw - 3); f2.drawImage(ringOf(silhouette(tc, '#ffffff'), iw), pad - iw, pad - iw); }
     }
     f2.drawImage(tc, pad, pad);
-    if (o.eye) {
+    if (o.eye && PT.target === 'fish') {
       var er = Math.max(3, tc.height * 0.13), ex = pad + tc.width * 0.79, ey = pad + tc.height * 0.38;
       f2.fillStyle = '#f6fcff'; f2.beginPath(); f2.arc(ex, ey, er, 0, TAU); f2.fill();
       f2.fillStyle = '#0b1626'; f2.beginPath(); f2.arc(ex + er * 0.25, ey, er * 0.55, 0, TAU); f2.fill();
       f2.fillStyle = '#fff'; f2.beginPath(); f2.arc(ex - er * 0.15, ey - er * 0.3, er * 0.2, 0, TAU); f2.fill();
     }
-    var kk = Math.min(1, 340 / Math.max(fin.width, fin.height));
+    var maxOut = PT.target === 'boss' ? 420 : 340;
+    var kk = Math.min(1, maxOut / Math.max(fin.width, fin.height));
     if (kk < 1) { var s2 = mkc(fin.width * kk, fin.height * kk); s2.getContext('2d').drawImage(fin, 0, 0, s2.width, s2.height); fin = s2; }
     PT.url = exportCv(fin);
     drawSrcView(edge, w, h);
     swim.set(getImg(PT.url));
     ptPublish();
-    $('#photoNote').textContent = 'Фото-рыбка в стае. Ползунки меняют её прямо в аквариуме.';
+    $('#photoNote').textContent = PT.target === 'boss'
+      ? 'Босс заменён на фото. Корона и аура рисуются сверху, ползунки правят его на лету.'
+      : 'Фото-рыбка в стае. Ползунки меняют её прямо в аквариуме.';
   }
   function drawSrcView(edge, w, h) {
     var c = $('#srcView');
@@ -1758,23 +1872,53 @@ function Pad(canvas) {
     } else {
       x.fillStyle = 'rgba(4,12,26,.55)'; x.fillRect(0, 0, c.width, c.height);
       x.fillStyle = '#ffc233'; x.font = '900 16px system-ui,sans-serif'; x.textAlign = 'center';
-      x.fillText('рыбка не найдена', c.width / 2, c.height / 2);
+      x.fillText('объект не найден', c.width / 2, c.height / 2);
     }
   }
   var ptTimer = 0, pubTimer = 0;
   function scheduleTrace() { clearTimeout(ptTimer); ptTimer = setTimeout(function () { try { ptTrace(); } catch (e) { toast('Не удалось обработать фото', 'bad'); } }, 60); }
+  function applyBossUrl(url, fromName) {
+    C.bossImg = url || '';
+    SHARED.bossFrom = fromName || '';
+    save(); updateBossCard();
+    if (typeof preview !== 'undefined' && preview && !preview.run) { preview.render(); }
+    if (typeof game !== 'undefined' && game && !game.run) { game.render(); }
+  }
   function ptPublish() {
     if (!PT.url) { return; }
     clearTimeout(pubTimer);
     pubTimer = setTimeout(function () {
-      if (PT.slot >= 0 && PT.slot < C.fishImgs.length) { C.fishImgs[PT.slot] = PT.url; C.fishKind[PT.slot] = 'photo'; }
-      else {
-        if (C.fishImgs.length >= MAXFISH) { toast('Коллекция заполнена — удали рыбку', 'warn'); return; }
-        C.fishImgs.push(PT.url); C.fishKind.push('photo'); PT.slot = C.fishImgs.length - 1;
+      if (PT.target === 'boss') {
+        applyBossUrl(PT.url, '');
+        Net.publishBoss(PT.url);
+        return;
       }
-      save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); }
-      updateStats(); swim.start();
+      var id;
+      if (PT.slot >= 0 && PT.slot < C.fishImgs.length) {
+        C.fishImgs[PT.slot] = PT.url; C.fishKind[PT.slot] = 'photo';
+        id = C.fishIds[PT.slot];
+        Net.replaceFish(id, PT.url);
+      } else {
+        if (C.fishImgs.length >= MAXFISH) { toast('Коллекция заполнена — удали рыбку', 'warn'); return; }
+        C.fishImgs.push(PT.url); C.fishKind.push('photo');
+        id = genId('f'); C.fishIds.push(id);
+        PT.slot = C.fishImgs.length - 1;
+        Net.publishFish(id, PT.url);
+      }
+      save(); renderGallery(); rebuildCustoms(); updateStats(); swim.start();
     }, 140);
+  }
+  function rebuildCustoms() {
+    if (typeof preview !== 'undefined' && preview) { preview.buildCustoms(); }
+    if (typeof game !== 'undefined' && game) { game.buildCustoms(); }
+  }
+  function updateBossCard() {
+    var custom = !!C.bossImg;
+    $('#bossName').textContent = custom
+      ? ('Босс: фото-босс 👑' + (SHARED.bossFrom ? ' · от ' + SHARED.bossFrom : ''))
+      : 'Босс: ЛЕВИАФАН · стандартный';
+    $('#bossReset').hidden = !custom;
+    var bt = $('#bossTitle'); if (bt) { bt.textContent = custom ? 'ФОТО-БОСС' : 'ЛЕВИАФАН'; }
   }
 
   var swim = {
@@ -1796,103 +1940,359 @@ function Pad(canvas) {
       for (var i = 0; i < 6; i++) { var bx = (i * 37 + this.t * 12) % w, by = h - ((this.t * 22 + i * 40) % h); x.beginPath(); x.arc(bx, by, 2 + i % 3, 0, TAU); x.stroke(); }
       if (!this.img || !this.img.complete || !this.img.naturalWidth) {
         x.fillStyle = 'rgba(159,195,224,.75)'; x.font = '800 12px system-ui,sans-serif'; x.textAlign = 'center';
-        x.fillText('тут поплывёт фото-рыбка', w / 2, h / 2); return;
+        x.fillText(PT.target === 'boss' ? 'тут появится фото-босс' : 'тут поплывёт фото-рыбка', w / 2, h / 2); return;
       }
       var px = w * 0.5 + Math.sin(this.t * 0.7) * w * 0.3, dir = Math.cos(this.t * 0.7) >= 0 ? 1 : -1, py = h * 0.5 + Math.sin(this.t * 1.6) * h * 0.08;
       var dw = Math.min(w * 0.62, h * 1.5), dh = dw * this.img.height / this.img.width;
       if (dh > h * 0.72) { dh = h * 0.72; dw = dh * this.img.width / this.img.height; }
       x.save(); x.translate(px, py); x.scale(dir, 1); x.rotate(Math.sin(this.t * 4) * 0.07); x.scale(1, 1 + Math.sin(this.t * 4) * 0.05);
       x.globalAlpha = 0.35; x.drawImage(CAU, -dw * 0.8, -dh * 0.9, dw * 1.6, dh * 1.8);
-      x.globalAlpha = 1; x.drawImage(this.img, -dw / 2, -dh / 2, dw, dh); x.restore();
+      x.globalAlpha = 1; x.drawImage(this.img, -dw / 2, -dh / 2, dw, dh);
+      if (PT.target === 'boss') {
+        var cw = dw * 0.22, chh = cw * 0.8, cy0 = -dh / 2 - 2;
+        x.fillStyle = '#ffd76a';
+        x.beginPath();
+        x.moveTo(-cw / 2, cy0); x.lineTo(-cw / 2, cy0 - chh * 0.6); x.lineTo(-cw * 0.2, cy0 - chh * 0.25);
+        x.lineTo(0, cy0 - chh); x.lineTo(cw * 0.2, cy0 - chh * 0.25); x.lineTo(cw / 2, cy0 - chh * 0.6);
+        x.lineTo(cw / 2, cy0); x.closePath(); x.fill();
+      }
+      x.restore();
     },
     _loop: function (ts) { if (!this.run) { return; } var dt = clamp((ts - this.last) / 1000, 0, 0.05); this.last = ts; this.t += dt; this.draw(); this.raf = requestAnimationFrame(this.loop); },
     start: function () { if (this.run || playing || !this.img) { return; } this.run = true; this.last = performance.now(); this.raf = requestAnimationFrame(this.loop); },
     stop: function () { this.run = false; cancelAnimationFrame(this.raf); }
   };
 
+  /* ==== СЕТЬ · Trystero P2P с совместимостью версий ==== */
   var dynImport = null;
   try { dynImport = new Function('u', 'return import(u)'); } catch (e) { dynImport = null; }
   function validKick(d) { return d && typeof d === 'object' && isFinite(d.x) && isFinite(d.y) && d.x >= -0.2 && d.x <= 1.2 && d.y >= -0.2 && d.y <= 1.2; }
+  function validUrl(u) { return typeof u === 'string' && u.indexOf('data:image') === 0 && u.length < 400000; }
+  function withTimeout(p, ms) {
+    return new Promise(function (res, rej) {
+      var t = setTimeout(function () { rej(new Error('timeout')); }, ms);
+      p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); });
+    });
+  }
+  function pidOf(v) { return typeof v === 'string' ? v : ((v && (v.peerId || v.userId)) || ''); }
+  /* Старый API: makeAction -> [send, on]; новый: {send, onMessage} */
+  function adaptAction(act) {
+    if (Array.isArray(act)) {
+      return {
+        send: function (data, target) { try { return act[0](data, target || undefined); } catch (e) { return null; } },
+        on: function (cb) { act[1](function (d, pid) { cb(d, pidOf(pid)); }); }
+      };
+    }
+    return {
+      send: function (data, target) { try { return act.send(data, target ? { target: target } : undefined); } catch (e) { return null; } },
+      on: function (cb) { act.onMessage(function (d, info) { cb(d, pidOf(info)); }); }
+    };
+  }
+  function adaptJoin(room, cb) {
+    if (typeof room.onUserJoin === 'function') { room.onUserJoin(function (i) { cb(pidOf(i)); }); }
+    else if (typeof room.onPeerJoin === 'function') { room.onPeerJoin(function (i) { cb(pidOf(i)); }); }
+  }
+  function adaptLeave(room, cb) {
+    if (typeof room.onUserLeave === 'function') { room.onUserLeave(function (i) { cb(pidOf(i)); }); }
+    else if (typeof room.onPeerLeave === 'function') { room.onPeerLeave(function (i) { cb(pidOf(i)); }); }
+  }
+  var RTC_CFG = {
+    iceServers: [
+      { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:global.stun.twilio.com:3478'] },
+      { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' }
+    ],
+    iceCandidatePoolSize: 4
+  };
+  var netCache = {};
+  function compressForNet(src, cb) {
+    if (netCache[src]) { cb(netCache[src]); return; }
+    var im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 160 / Math.max(im.width, im.height));
+      var c = mkc(Math.max(8, im.width * k), Math.max(8, im.height * k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      var u = null;
+      try { u = c.toDataURL('image/webp', 0.72); } catch (e) { u = null; }
+      if (!u || u.indexOf('data:image/webp') !== 0) { u = c.toDataURL('image/png'); }
+      if (u && u.length > 60000) {
+        var c2 = mkc(Math.max(8, c.width * 0.7), Math.max(8, c.height * 0.7));
+        c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height);
+        try { u = c2.toDataURL('image/webp', 0.6); } catch (e) { }
+      }
+      netCache[src] = u; cb(u);
+    };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
 
   var Net = {
-    room: null, selfId: 'me', peers: {}, code: '', state: 'solo',
-    sendKick: null, sendHi: null, sendBoss: null, sendAward: null, hb: 0, bossT: 0,
-    isHost: function () { var ids = Object.keys(this.peers); for (var i = 0; i < ids.length; i++) { if (ids[i] < this.selfId) { return false; } } return true; },
+    room: null, selfId: 'p' + rndi(1e9).toString(36), peers: {}, code: '', state: 'solo',
+    sendKick: null, sendHi: null, sendBoss: null, sendAward: null, sendAsset: null, sendMeta: null,
+    hb: 0, bossT: 0, metaT: 0, assetLog: [], joining: false,
+    isHost: function () {
+      var ids = Object.keys(this.peers);
+      for (var i = 0; i < ids.length; i++) { if (ids[i] < this.selfId) { return false; } }
+      return true;
+    },
+    hostId: function () {
+      var best = this.selfId, ids = Object.keys(this.peers);
+      for (var i = 0; i < ids.length; i++) { if (ids[i] < best) { best = ids[i]; } }
+      return best;
+    },
     setStatus: function (s, txt) {
       this.state = s;
+      var n = Object.keys(this.peers).length + 1;
       $('#netPill').className = (s === 'live') ? 'live' : (s === 'wait' ? 'wait' : '');
       $('#netTxt').textContent = txt;
       $('#netNote').textContent = (s === 'live')
-        ? ('Комната ' + this.code + ' · игроков: ' + (Object.keys(this.peers).length + 1) + '. Пинки друзей видны в реальном времени, босс общий.')
-        : (s === 'wait' ? 'Подключаемся к комнате ' + this.code + ' через публичные релеи…' : 'Статус: соло. Создай комнату и отправь друзьям код.');
+        ? ('Комната ' + this.code + ' · игроков: ' + n + '. Пинки, очки, босс, таймер и новые рыбки — общие. Хост: ' + (this.isHost() ? 'ты' : 'друг') + '.')
+        : (s === 'wait'
+          ? ('Комната ' + this.code + ' создана. Ждём друзей через публичные релеи… Отправь код или ссылку. Если друг не подключается за 20 секунд — нажмите «Войти» ещё раз.')
+          : 'Статус: соло. Создай комнату и отправь друзьям код.');
       $('#leaveBtn').hidden = (s === 'solo');
       $('#codeBig').textContent = this.code || '—';
       renderRoster(); updateStats();
+    },
+    refreshStatus: function () {
+      var n = Object.keys(this.peers).length;
+      if (!this.room) { this.setStatus('solo', 'Соло'); return; }
+      if (n) { this.setStatus('live', 'Комната ' + this.code + ' · ' + (n + 1)); }
+      else { this.setStatus('wait', 'Ждём друзей…'); }
+    },
+    remember: function (msg) {
+      for (var i = 0; i < this.assetLog.length; i++) {
+        if (this.assetLog[i].k === msg.k && this.assetLog[i].id === msg.id) { this.assetLog[i] = msg; return; }
+      }
+      this.assetLog.push(msg);
+      if (this.assetLog.length > 40) { this.assetLog.shift(); }
+    },
+    forget: function (id) {
+      this.assetLog = this.assetLog.filter(function (m) { return m.id !== id; });
+    },
+    publishFish: function (id, url) {
+      if (!C.syncFish) { return; }
+      var self = this;
+      compressForNet(url, function (small) {
+        if (!small) { return; }
+        var msg = { k: 'fish', id: id, url: small, name: C.nick, color: C.myColor, owner: self.selfId };
+        self.remember(msg);
+        if (self.room && self.sendAsset) { self.sendAsset(msg); }
+      });
+    },
+    replaceFish: function (id, url) {
+      if (!C.syncFish) { return; }
+      var self = this;
+      compressForNet(url, function (small) {
+        if (!small) { return; }
+        var msg = { k: 'fish', id: id, url: small, name: C.nick, color: C.myColor, owner: self.selfId };
+        self.forget(id); self.remember(msg);
+        if (self.room && self.sendAsset) { self.sendAsset(msg); }
+      });
+    },
+    removeFish: function (id) {
+      this.forget(id);
+      if (this.room && this.sendAsset) { this.sendAsset({ k: 'delfish', id: id }); }
+    },
+    publishBoss: function (url) {
+      if (!C.syncFish) { return; }
+      var self = this;
+      compressForNet(url, function (small) {
+        if (!small) { return; }
+        var msg = { k: 'boss', id: 'boss', url: small, name: C.nick, owner: self.selfId };
+        self.assetLog = self.assetLog.filter(function (m) { return m.k !== 'boss'; });
+        self.remember(msg);
+        if (self.room && self.sendAsset) { self.sendAsset(msg); }
+      });
+    },
+    resetBoss: function () {
+      this.assetLog = this.assetLog.filter(function (m) { return m.k !== 'boss'; });
+      if (this.room && this.sendAsset) { this.sendAsset({ k: 'delboss', id: 'boss' }); }
+    },
+    applyAsset: function (d, pid, silent) {
+      if (!d || typeof d !== 'object' || !C.syncFish) { return; }
+      if (d.k === 'fish') {
+        if (!d.id || !validUrl(d.url) || SHARED.seen[d.id]) { return; }
+        SHARED.seen[d.id] = 1;
+        SHARED.fish.push({ id: d.id, url: d.url, name: safeName(d.name), color: safeColor(d.color), owner: d.owner || pid });
+        if (SHARED.fish.length > 24) { var old = SHARED.fish.shift(); delete SHARED.seen[old.id]; }
+        this.remember(d);
+        rebuildCustoms(); renderGallery(); updateStats();
+        if (!silent) {
+          pushFeed('🐟 ' + safeName(d.name) + ' добавил рыбку в общую стаю', 'fish');
+          toast('Новая рыбка от ' + safeName(d.name) + ' — уже в стае', 'ok');
+          Sfx.pluck(880, 0.5);
+        }
+      } else if (d.k === 'delfish') {
+        if (!d.id) { return; }
+        var before = SHARED.fish.length;
+        SHARED.fish = SHARED.fish.filter(function (f) { return f.id !== d.id; });
+        delete SHARED.seen[d.id];
+        this.forget(d.id);
+        if (SHARED.fish.length !== before) { rebuildCustoms(); renderGallery(); updateStats(); }
+      } else if (d.k === 'boss') {
+        if (!validUrl(d.url)) { return; }
+        this.assetLog = this.assetLog.filter(function (m) { return m.k !== 'boss'; });
+        this.remember(d);
+        applyBossUrl(d.url, safeName(d.name));
+        if (!silent) {
+          pushFeed('👑 ' + safeName(d.name) + ' сменил босса', 'boss');
+          toast('Босс обновлён игроком ' + safeName(d.name), 'ok');
+          Sfx.charge(0.7);
+        }
+      } else if (d.k === 'delboss') {
+        this.assetLog = this.assetLog.filter(function (m) { return m.k !== 'boss'; });
+        applyBossUrl('', '');
+        if (!silent) { pushFeed('Босс снова ЛЕВИАФАН', 'boss'); }
+      }
+    },
+    replayAssets: function (pid) {
+      if (!this.sendAsset) { return; }
+      var self = this, list = this.assetLog.slice();
+      list.forEach(function (m, i) { setTimeout(function () { if (self.room) { self.sendAsset(m, pid); } }, 110 * i + 120); });
     },
     join: function (code) {
       var self = this;
       code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
       if (!code) { toast('Введи код комнаты', 'warn'); return; }
+      if (this.joining) { toast('Уже подключаемся, подожди секунду', 'warn'); return; }
       this.leave(true);
       this.code = code; $('#roomIn').value = code;
       this.setStatus('wait', 'Подключение…');
       if (!dynImport) { this.setStatus('solo', 'Соло'); toast('Браузер не поддерживает P2P-модули', 'bad'); return; }
-      var urls = ['https://esm.sh/trystero@0.21.5/nostr', 'https://esm.sh/trystero/nostr', 'https://esm.sh/trystero/mqtt', 'https://esm.sh/trystero'];
+      this.joining = true;
+      var urls = [
+        'https://esm.sh/trystero@0.21.5/nostr',
+        'https://esm.sh/trystero@0.21.5/mqtt',
+        'https://esm.sh/trystero@0.21.5/torrent',
+        'https://esm.sh/trystero@0.20.2/nostr',
+        'https://esm.sh/trystero/nostr'
+      ];
       function attempt(i) {
-        if (i >= urls.length) { self.setStatus('solo', 'Соло'); toast('P2P-модуль не загрузился. Играешь соло.', 'warn'); return; }
+        if (i >= urls.length) {
+          self.joining = false;
+          self.setStatus('solo', 'Соло');
+          toast('P2P-модуль не загрузился. Проверь интернет — играешь соло.', 'bad');
+          return;
+        }
         var pr;
         try { pr = dynImport(urls[i]); } catch (e) { attempt(i + 1); return; }
         if (!pr || !pr.then) { attempt(i + 1); return; }
-        pr.then(function (m) {
-          if (!m || !m.joinRoom) { attempt(i + 1); return; }
-          self.selfId = m.selfId || ('me' + rndi(99999));
-          var room = m.joinRoom({ appId: 'catfish-kick-arena-v7' }, 'catfish-' + code);
+        withTimeout(pr, 9000).then(function (m) {
+          if (!m || typeof m.joinRoom !== 'function') { attempt(i + 1); return; }
+          var room;
+          try {
+            room = m.joinRoom({ appId: 'catfish-kick-arena-v8', rtcConfig: RTC_CFG }, 'catfish-' + code);
+          } catch (e) {
+            try { room = m.joinRoom({ appId: 'catfish-kick-arena-v8' }, 'catfish-' + code); }
+            catch (e2) { attempt(i + 1); return; }
+          }
+          if (!room || typeof room.makeAction !== 'function') { attempt(i + 1); return; }
+          self.joining = false;
           self.room = room;
-          var a1 = room.makeAction('kick'), a2 = room.makeAction('hi'), a3 = room.makeAction('boss'), a4 = room.makeAction('award');
-          self.sendKick = a1[0]; self.sendHi = a2[0]; self.sendBoss = a3[0]; self.sendAward = a4[0];
-          a1[1](function (d, pid) {
-            if (!validKick(d)) { return; }
+          if (m.selfId) { self.selfId = m.selfId; }
+          else if (typeof room.getSelf === 'function') {
+            try {
+              Promise.resolve(room.getSelf()).then(function (s) {
+                var id = pidOf(s); if (id) { self.selfId = id; renderRoster(); }
+              }).catch(function () { });
+            } catch (e) { }
+          }
+          var aKick = adaptAction(room.makeAction('kick'));
+          var aHi = adaptAction(room.makeAction('hi'));
+          var aBoss = adaptAction(room.makeAction('boss'));
+          var aAward = adaptAction(room.makeAction('award'));
+          var aAsset = adaptAction(room.makeAction('asset'));
+          var aMeta = adaptAction(room.makeAction('meta'));
+          self.sendKick = aKick.send; self.sendHi = aHi.send; self.sendBoss = aBoss.send;
+          self.sendAward = aAward.send; self.sendAsset = aAsset.send; self.sendMeta = aMeta.send;
+
+          aKick.on(function (d, pid) {
+            if (!validKick(d) || !pid) { return; }
             var pr2 = self.peers[pid] || { name: 'Гость', color: '#25d5ff', score: 0 };
             var eng = playing ? game : preview;
-            if (eng) { eng.strike(clamp(d.x, 0, 1) * eng.w, clamp(d.y, 0, 1) * eng.h, { name: pr2.name, color: pr2.color, id: pid }, true); }
+            if (eng && eng.w) { eng.strike(clamp(d.x, 0, 1) * eng.w, clamp(d.y, 0, 1) * eng.h, { name: pr2.name, color: pr2.color, id: pid }, true); }
             var add = clamp(Math.round(num(d.p, 0)), 0, 200);
             if (add) { pr2.score = (pr2.score || 0) + add; }
             self.peers[pid] = pr2; renderRoster();
           });
-          a2[1](function (d, pid) {
-            if (!d || typeof d !== 'object') { return; }
+          aHi.on(function (d, pid) {
+            if (!d || typeof d !== 'object' || !pid) { return; }
             var old = self.peers[pid] || {};
             self.peers[pid] = { name: safeName(d.n), color: safeColor(d.c), score: clamp(Math.round(num(d.s, old.score || 0)), 0, 999999) };
-            self.setStatus('live', 'Комната ' + code + ' · ' + (Object.keys(self.peers).length + 1));
+            self.refreshStatus();
           });
-          a3[1](function (d) { if (self.isHost()) { return; } var eng = playing ? game : preview; if (eng) { eng.setBossState(d); } renderBossBar(); });
-          a4[1](function (d) {
+          aBoss.on(function (d) {
+            if (self.isHost()) { return; }
+            var eng = playing ? game : preview;
+            if (eng) { eng.setBossState(d); }
+            renderBossBar();
+          });
+          aAward.on(function (d) {
             if (!d || typeof d !== 'object') { return; }
             var pts = clamp(Math.round(num(d.p, 0)), 0, 200);
-            if (d.to === self.selfId) { var eng = playing ? game : preview; if (eng) { eng.score += pts; if (eng.onScore) { eng.onScore(eng.score); } } }
-            else if (self.peers[d.to]) { self.peers[d.to].score = (self.peers[d.to].score || 0) + pts; }
+            if (d.to === self.selfId) {
+              var eng = playing ? game : preview;
+              if (eng) { eng.score += pts; if (eng.onScore) { eng.onScore(eng.score); } }
+            } else if (self.peers[d.to]) {
+              self.peers[d.to].score = (self.peers[d.to].score || 0) + pts;
+            }
             renderRoster();
-            if (d.kind === 'down') { pushFeed(safeName(d.name) + ' добил ЛЕВИАФАНА +' + pts, 'gold'); showBanner('БАБАХ!', 'БОСС ПОВЕРЖЕН'); }
+            if (d.kind === 'down') { pushFeed(safeName(d.name) + ' добил босса +' + pts, 'gold'); }
           });
-          room.onPeerJoin(function (pid) {
+          aAsset.on(function (d, pid) { self.applyAsset(d, pid, false); });
+          aMeta.on(function (d, pid) {
+            if (!d || typeof d !== 'object') { return; }
+            if (pid && pid !== self.hostId() && d.t === 'round') { return; }
+            applyRemoteMeta(d);
+          });
+
+          adaptJoin(room, function (pid) {
+            if (!pid) { return; }
             self.peers[pid] = self.peers[pid] || { name: 'Гость', color: '#25d5ff', score: 0 };
-            self.sendHi({ n: C.nick, c: C.myColor, s: (playing ? game.score : preview.score) }, pid);
-            if (self.isHost()) { var eng = playing ? game : preview; if (eng && eng.boss) { self.sendBoss(eng.bossState(), pid); } }
-            self.setStatus('live', 'Комната ' + code + ' · ' + (Object.keys(self.peers).length + 1));
-            pushFeed('К комнате подключился охотник', ''); toast('Игрок в комнате 🐾', 'ok');
+            self.sendHi({ n: C.nick, c: C.myColor, s: (playing && game ? game.score : preview.score) }, pid);
+            if (self.isHost()) {
+              var eng = playing ? game : preview;
+              if (eng && eng.boss) { self.sendBoss(eng.bossState(), pid); }
+              if (playing) { self.sendMeta(roundState(), pid); }
+            }
+            self.replayAssets(pid);
+            self.refreshStatus();
+            pushFeed('К комнате подключился охотник', '');
+            toast('Игрок в комнате 🐾', 'ok');
+            Sfx.pluck(660, 0.6);
           });
-          room.onPeerLeave(function (pid) {
+          adaptLeave(room, function (pid) {
+            if (!pid) { return; }
             var nm = self.peers[pid] ? self.peers[pid].name : 'Игрок';
             delete self.peers[pid];
-            self.setStatus(Object.keys(self.peers).length ? 'live' : 'wait', 'Комната ' + code + ' · ' + (Object.keys(self.peers).length + 1));
+            self.refreshStatus();
             pushFeed(nm + ' вышел', '');
+            if (playing && game) { game.authority = self.isHost(); }
           });
-          self.setStatus('live', 'Комната ' + code + ' · ' + (Object.keys(self.peers).length + 1));
+
+          self.refreshStatus();
           self.sendHi({ n: C.nick, c: C.myColor, s: 0 });
+          /* свои рыбки и босс — в общий журнал, чтобы новички их получили */
+          if (C.syncFish) {
+            C.fishIds.forEach(function (id, idx) { if (C.fishImgs[idx]) { self.publishFish(id, C.fishImgs[idx]); } });
+            if (C.bossImg) { self.publishBoss(C.bossImg); }
+          }
           clearInterval(self.hb);
-          self.hb = setInterval(function () { if (self.room) { self.sendHi({ n: C.nick, c: C.myColor, s: playing ? game.score : preview.score }); } }, 2200);
+          self.hb = setInterval(function () {
+            if (self.room) { self.sendHi({ n: C.nick, c: C.myColor, s: (playing && game ? game.score : preview.score) }); }
+          }, 2000);
           clearInterval(self.bossT);
-          self.bossT = setInterval(function () { if (!self.room || !self.isHost()) { return; } var eng = playing ? game : preview; if (eng && eng.boss) { self.sendBoss(eng.bossState()); } }, 260);
+          self.bossT = setInterval(function () {
+            if (!self.room || !self.isHost()) { return; }
+            var eng = playing ? game : preview;
+            if (eng && eng.boss) { self.sendBoss(eng.bossState()); }
+          }, 260);
+          clearInterval(self.metaT);
+          self.metaT = setInterval(function () {
+            if (!self.room || !self.isHost() || !playing) { return; }
+            self.sendMeta(roundState());
+          }, 1000);
           toast('Комната ' + code + ' готова. Зови друзей!', 'ok');
           try { history.replaceState(null, '', location.pathname + '?room=' + code); } catch (e) { }
         }).catch(function () { attempt(i + 1); });
@@ -1900,16 +2300,25 @@ function Pad(canvas) {
       attempt(0);
     },
     leave: function (silent) {
-      clearInterval(this.hb); clearInterval(this.bossT);
+      clearInterval(this.hb); clearInterval(this.bossT); clearInterval(this.metaT);
       if (this.room) { try { this.room.leave(); } catch (e) { } }
-      this.room = null; this.peers = {}; this.code = '';
-      if (!silent) { this.setStatus('solo', 'Соло'); $('#roomIn').value = ''; try { history.replaceState(null, '', location.pathname); } catch (e) { } }
+      this.room = null; this.peers = {}; this.code = ''; this.joining = false;
+      this.sendKick = this.sendHi = this.sendBoss = this.sendAward = this.sendAsset = this.sendMeta = null;
+      SHARED.fish = []; SHARED.seen = {}; SHARED.bossFrom = '';
+      if (!silent) {
+        this.setStatus('solo', 'Соло');
+        $('#roomIn').value = '';
+        try { history.replaceState(null, '', location.pathname); } catch (e) { }
+        rebuildCustoms(); renderGallery(); updateBossCard(); updateStats();
+      }
       renderRoster();
     },
-    kick: function (x, y, pts) { if (this.room && this.sendKick) { try { this.sendKick({ x: x, y: y, p: pts }); } catch (e) { } } },
-    award: function (to, p, kind, name) { if (this.room && this.sendAward) { try { this.sendAward({ to: to, p: p, kind: kind, name: name }); } catch (e) { } } }
+    kick: function (x, y, pts) { if (this.room && this.sendKick) { this.sendKick({ x: x, y: y, p: pts }); } },
+    award: function (to, p, kind, name) { if (this.room && this.sendAward) { this.sendAward({ to: to, p: p, kind: kind, name: name }); } },
+    meta: function (m, target) { if (this.room && this.sendMeta) { this.sendMeta(m, target); } }
   };
 
+  /* ==== UI-ХЕЛПЕРЫ ==== */
   function toast(msg, type, act) {
     var host = $('#toasts'), b = document.createElement('div');
     b.className = 'toast ' + (type || '');
@@ -1943,28 +2352,39 @@ function Pad(canvas) {
     else { $('#hpFill').style.width = '0%'; $('#hpTxt').textContent = 'ВОЗРОЖДЕНИЕ ЧЕРЕЗ ' + Math.ceil(b.respawn) + ' с'; }
   }
   function playerList() {
-    var list = [{ id: Net.selfId, name: C.nick, color: C.myColor, score: (playing ? game.score : preview.score), me: true }];
-    Object.keys(Net.peers).forEach(function (k) { var p = Net.peers[k]; list.push({ id: k, name: p.name, color: p.color, score: p.score || 0, me: false }); });
-    list.sort(function (a, b) { return b.score - a.score; });
+    var hostId = Net.hostId();
+    var list = [{ id: Net.selfId, name: C.nick, color: C.myColor, score: (playing && game ? game.score : (preview ? preview.score : 0)), me: true, host: Net.selfId === hostId }];
+    Object.keys(Net.peers).forEach(function (k) {
+      var p = Net.peers[k];
+      list.push({ id: k, name: p.name, color: p.color, score: p.score || 0, me: false, host: k === hostId });
+    });
+    list.sort(function (a, b) { return b.score - a.score || (a.me ? -1 : 1); });
     return list;
   }
   function renderRoster() {
     var list = playerList(), host = $('#plist');
+    if (!host) { return; }
     host.innerHTML = '';
     list.forEach(function (p) {
       var r = document.createElement('div'); r.className = 'prow' + (p.me ? ' me' : '');
       var d = document.createElement('span'); d.className = 'pdot'; d.style.background = p.color; r.appendChild(d);
       var n = document.createElement('span'); n.className = 'pname'; n.textContent = p.name; r.appendChild(n);
       if (p.me) { var t = document.createElement('span'); t.className = 'ptag'; t.textContent = 'ты'; r.appendChild(t); }
+      if (p.host && Net.room) { var h = document.createElement('span'); h.className = 'ptag'; h.textContent = 'хост'; h.style.color = '#d3ff8a'; h.style.borderColor = 'rgba(168,232,48,.45)'; r.appendChild(h); }
       var s = document.createElement('span'); s.className = 'pscore'; s.textContent = p.score; r.appendChild(s);
       host.appendChild(r);
     });
-    if (list.length === 1) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Пока ты один. Отправь код комнаты друзьям — их кроссовки появятся на твоей арене.'; host.appendChild(e); }
-    var r2 = $('#roster'); r2.innerHTML = '';
+    if (list.length === 1) {
+      var e = document.createElement('div'); e.className = 'empty';
+      e.textContent = Net.room ? 'Ждём друзей. Отправь код — их кроссовки и рыбки появятся здесь.' : 'Пока ты один. Отправь код комнаты друзьям — их кроссовки появятся на твоей арене.';
+      host.appendChild(e);
+    }
+    var r2 = $('#roster'); if (!r2) { return; }
+    r2.innerHTML = '';
     list.slice(0, 6).forEach(function (p) {
       var r = document.createElement('div'); r.className = 'rrow' + (p.me ? ' me' : '');
       var d = document.createElement('span'); d.className = 'rd'; d.style.background = p.color; r.appendChild(d);
-      var n = document.createElement('span'); n.className = 'rn'; n.textContent = p.name; r.appendChild(n);
+      var n = document.createElement('span'); n.className = 'rn'; n.textContent = (p.host && Net.room ? '★ ' : '') + p.name; r.appendChild(n);
       var s = document.createElement('span'); s.className = 'rs'; s.textContent = p.score; r.appendChild(s);
       r2.appendChild(r);
     });
@@ -1973,7 +2393,8 @@ function Pad(canvas) {
   function paint(el) { if (!el) { return; } var mn = parseFloat(el.min), mx = parseFloat(el.max), v = parseFloat(el.value); el.style.setProperty('--p', ((mx > mn) ? (v - mn) / (mx - mn) * 100 : 50) + '%'); }
   function sizeLabel(v) { return v < 0.9 ? 'Мелкие' : (v < 1.25 ? 'Средние' : 'Крупные'); }
   function updateStats() {
-    var use = C.useCustom && C.fishImgs.length && C.share > 0;
+    var total = C.fishImgs.length + SHARED.fish.length;
+    var use = C.useCustom && total && C.share > 0;
     $('#stN').textContent = C.count;
     $('#stR').textContent = '×' + C.react.toFixed(1);
     $('#stC').textContent = use ? clamp(Math.round(C.count * C.share / 100), 1, C.count) : 0;
@@ -1981,6 +2402,7 @@ function Pad(canvas) {
   }
   function syncSoundUI() { $('#tSnd').checked = C.sound; $('#sndTop').classList.toggle('off', !C.sound); $('#hMute').classList.toggle('off', !C.sound); }
   function syncUI() {
+    $('#rT').value = C.roundTime; $('#vT').textContent = C.roundTime ? fmtTime(C.roundTime) : '∞';
     $('#rN').value = C.count; $('#vN').textContent = C.count;
     $('#rR').value = C.react; $('#vR').textContent = '×' + C.react.toFixed(1);
     $('#rK').value = C.kick; $('#vK').textContent = '×' + C.kick.toFixed(1);
@@ -1989,21 +2411,23 @@ function Pad(canvas) {
     $('#rBH').value = C.bossHP; $('#vBH').textContent = C.bossHP;
     $('#rBR').value = C.bossResp; $('#vBR').textContent = C.bossResp;
     $('#rP').value = C.share; $('#vP').textContent = C.share + '%';
-    $('#tBoss').checked = C.boss; $('#tEsc').checked = C.escape; $('#tCus').checked = C.useCustom; $('#guideSw').checked = C.guide;
+    $('#tBoss').checked = C.boss; $('#tEsc').checked = C.escape; $('#tCus').checked = C.useCustom;
+    $('#tSync').checked = C.syncFish; $('#guideSw').checked = C.guide;
     $('#padw').classList.toggle('nog', !C.guide);
     $('#nick').value = C.nick; $('#tgApp').value = C.tgApp;
-    ['#rN', '#rR', '#rK', '#rS', '#rH', '#rBH', '#rBR', '#rP', '#rB', '#rThr', '#rSm', '#rGr', '#rOl'].forEach(function (s) { paint($(s)); });
-    updateStats(); syncSoundUI(); renderBossBar();
+    ['#rT', '#rN', '#rR', '#rK', '#rS', '#rH', '#rBH', '#rBR', '#rP', '#rB', '#rThr', '#rSm', '#rGr', '#rOl'].forEach(function (s) { paint($(s)); });
+    updateStats(); syncSoundUI(); renderBossBar(); updateBossCard();
   }
   function pushConfig() {
-    preview.setCount(C.count); preview.applySize(); preview.assign(); preview.syncBoss();
-    if (game) { game.setCount(C.count); game.applySize(); game.assign(); game.syncBoss(); }
+    if (typeof preview !== 'undefined' && preview) { preview.setCount(C.count); preview.applySize(); preview.assign(); preview.syncBoss(); }
+    if (typeof game !== 'undefined' && game) { game.setCount(C.count); game.applySize(); game.assign(); game.syncBoss(); }
     updateStats(); renderBossBar();
   }
 
-  var preview = new Engine($('#pv'), { score: false, baseR: 20, vol: 0.6, top: 0, cursor: true, size: function () { var s = $('#stage'); return [s.clientWidth, s.clientHeight]; } });
+/* ===== КОНЕЦ ЧАСТИ 2 · часть 3 начинается со строки «var preview = new Engine($(\'#pv\'), {» ===== */
+var preview = new Engine($('#pv'), { score: false, baseR: 20, vol: 0.6, top: 0, cursor: true, size: function () { var s = $('#stage'); return [s.clientWidth, s.clientHeight]; } });
   var pad = new Pad($('#pad'));
-  var game = null, playing = false, paused = false, lastScroll = 0, hintTimer = 0;
+  var game = null, playing = false, paused = false, finished = false, lastScroll = 0, hintTimer = 0;
 
   function injectProfile(eng) {
     var orig = eng.strike.bind(eng);
@@ -2014,6 +2438,339 @@ function Pad(canvas) {
   }
   injectProfile(preview);
 
+  /* ==== РАУНД · таймер, синхронизация по хосту, победитель ==== */
+  var Round = { total: 0, left: 0, phase: 'idle', endAt: 0, ticker: 0, lastTick: 0, warned: false };
+
+  function roundState() {
+    return { t: 'round', phase: Round.phase, left: Math.round(Round.left * 10) / 10, total: Round.total };
+  }
+  function renderTimer() {
+    var pill = $('#timePill');
+    if (!pill) { return; }
+    if (Round.phase !== 'run' || Round.total <= 0) { pill.hidden = true; return; }
+    pill.hidden = false;
+    var s = Math.ceil(Round.left);
+    $('#timeN').textContent = fmtTime(s);
+    pill.classList.toggle('hot', s <= 10);
+  }
+  function startRound(total, left) {
+    Round.total = Math.max(0, Math.round(num(total, 0)));
+    Round.left = clamp(num(left, Round.total), 0, 3600);
+    Round.phase = Round.total > 0 ? 'run' : 'free';
+    Round.endAt = Date.now() + Round.left * 1000;
+    Round.lastTick = Date.now();
+    Round.warned = false;
+    clearInterval(Round.ticker);
+    Round.ticker = setInterval(tickRound, 250);
+    renderTimer();
+  }
+  function stopRound() { clearInterval(Round.ticker); Round.ticker = 0; }
+  function tickRound() {
+    var now = Date.now(), dt = (now - Round.lastTick) / 1000;
+    Round.lastTick = now;
+    if (!playing || finished || Round.phase !== 'run') { return; }
+    var authoritative = !Net.room || Net.isHost();
+    if (authoritative) {
+      if (paused && !Net.room) { Round.endAt += dt * 1000; }
+      Round.left = Math.max(0, (Round.endAt - now) / 1000);
+    } else {
+      if (!paused) { Round.left = Math.max(0, Round.left - dt); }
+    }
+    var s = Math.ceil(Round.left);
+    if (s <= 10 && s > 0 && !Round.warned) {
+      Round.warned = true;
+      pushFeed('⏱ Осталось 10 секунд!', 'gold');
+      if (C.sound) { Sfx.tick(); }
+    }
+    if (s <= 5 && s > 0 && C.sound && authoritative) {
+      if (Round.lastBeep !== s) { Round.lastBeep = s; Sfx.tick(); }
+    }
+    renderTimer();
+    if (Round.left <= 0 && authoritative) { finishRound(); }
+  }
+  function standingsNow() {
+    return playerList().map(function (p) { return { id: p.id, name: p.name, color: p.color, score: p.score, me: p.me }; });
+  }
+  function finishRound() {
+    if (finished) { return; }
+    Round.phase = 'end'; Round.left = 0;
+    stopRound(); renderTimer();
+    var list = standingsNow();
+    if (Net.room && Net.isHost()) { Net.meta({ t: 'round', phase: 'end', total: Round.total, left: 0, standings: list }); }
+    showResults(list);
+  }
+  function resetScores() {
+    if (game) { game.score = 0; game.combo = 0; game.comboT = 0; if (game.onScore) { game.onScore(0); } }
+    Object.keys(Net.peers).forEach(function (k) { Net.peers[k].score = 0; });
+    renderRoster();
+  }
+  function hideResults() {
+    finished = false;
+    $('#results').hidden = true;
+    Confetti.stop();
+  }
+  function beginNewRound(broadcast) {
+    hideResults();
+    resetScores();
+    if (game) { game.restart(); game.authority = !Net.room || Net.isHost(); game.start(); }
+    paused = false; $('#veil').hidden = true; $('#hPause').classList.remove('pz');
+    startRound(C.roundTime);
+    if (broadcast && Net.room && Net.isHost()) {
+      Net.meta({ t: 'round', phase: 'reset', total: C.roundTime, left: C.roundTime });
+    }
+    pushFeed('Новый раунд · ' + (C.roundTime ? fmtTime(C.roundTime) : 'без таймера'), 'gold');
+    showBanner('РАУНД!', C.roundTime ? fmtTime(C.roundTime) + ' НА ОХОТУ' : 'СВОБОДНАЯ ОХОТА');
+    Sfx.charge(0.8);
+  }
+  function applyRemoteMeta(d) {
+    if (!d || typeof d !== 'object') { return; }
+    if (d.t === 'need') { if (Net.isHost() && playing) { Net.meta(roundState()); } return; }
+    if (d.t === 'again') { if (Net.isHost()) { beginNewRound(true); } return; }
+    if (d.t !== 'round') { return; }
+    if (d.phase === 'reset') {
+      resetScores();
+      if (playing) {
+        hideResults();
+        if (game) { game.restart(); game.authority = Net.isHost(); game.start(); }
+        paused = false; $('#veil').hidden = true; $('#hPause').classList.remove('pz');
+        startRound(num(d.total, C.roundTime), num(d.left, num(d.total, C.roundTime)));
+        pushFeed('Хост начал новый раунд', 'gold');
+        showBanner('РАУНД!', 'ХОСТ ПЕРЕЗАПУСТИЛ ОХОТУ');
+      } else {
+        Round.total = num(d.total, C.roundTime); Round.left = num(d.left, Round.total);
+        Round.phase = Round.total > 0 ? 'run' : 'free';
+      }
+      return;
+    }
+    if (d.phase === 'end') {
+      if (!finished) {
+        Round.phase = 'end'; Round.left = 0; stopRound(); renderTimer();
+        var list = Array.isArray(d.standings) && d.standings.length ? d.standings.map(function (p) {
+          return { id: p.id, name: safeName(p.name), color: safeColor(p.color), score: Math.max(0, Math.round(num(p.score, 0))), me: p.id === Net.selfId };
+        }) : standingsNow();
+        showResults(list);
+      }
+      return;
+    }
+    if (d.phase === 'run' || d.phase === 'free') {
+      var wasFinished = finished;
+      Round.total = Math.max(0, num(d.total, Round.total));
+      Round.left = clamp(num(d.left, Round.left), 0, 3600);
+      Round.phase = d.phase;
+      Round.endAt = Date.now() + Round.left * 1000;
+      Round.lastTick = Date.now();
+      if (wasFinished && playing) {
+        hideResults(); resetScores();
+        if (game) { game.restart(); game.authority = Net.isHost(); game.start(); }
+      }
+      if (playing && !Round.ticker) { Round.ticker = setInterval(tickRound, 250); }
+      renderTimer();
+    }
+  }
+  function showResults(list) {
+    finished = true; paused = false;
+    $('#veil').hidden = true; $('#hPause').classList.remove('pz');
+    if (game) { game.stop(); }
+    Sfx.stopAll();
+    list = (list && list.length) ? list.slice() : standingsNow();
+    list.sort(function (a, b) { return b.score - a.score; });
+    var win = list[0], tie = list.length > 1 && list[1].score === win.score;
+    var winners = list.filter(function (p) { return p.score === win.score; });
+    var wl = $('#winLine');
+    if (win.score <= 0) { wl.textContent = '🐾 Ничья по нулям'; wl.style.color = 'var(--dim)'; }
+    else if (tie) { wl.textContent = '🤝 Ничья: ' + winners.map(function (p) { return p.name; }).join(' и '); wl.style.color = 'var(--go)'; }
+    else { wl.textContent = '🏆 ' + win.name; wl.style.color = win.me ? 'var(--go)' : win.color; }
+    $('#winSub').textContent = (win.score > 0 ? (win.score + ' очков за раунд' + (Round.total ? ' ' + fmtTime(Round.total) : '')) : 'ни одной рыбки не пострадало') +
+      (Net.room ? ' · комната ' + Net.code : ' · соло');
+    var pod = $('#podium'); pod.innerHTML = '';
+    var order = [1, 0, 2], medals = ['🥇', '🥈', '🥉'], heights = [74, 52, 36];
+    order.forEach(function (idx) {
+      var p = list[idx];
+      if (!p) { return; }
+      var d = document.createElement('div');
+      d.className = 'pod p' + (idx + 1);
+      var pl = document.createElement('div'); pl.className = 'pl'; pl.textContent = medals[idx]; d.appendChild(pl);
+      var pn = document.createElement('div'); pn.className = 'pn'; pn.textContent = p.name + (p.me ? ' (ты)' : ''); pn.style.color = p.color; d.appendChild(pn);
+      var ps = document.createElement('div'); ps.className = 'ps'; ps.textContent = p.score; d.appendChild(ps);
+      var bar = document.createElement('div'); bar.className = 'bar';
+      bar.style.setProperty('--bh', heights[idx] + 'px'); bar.style.setProperty('--pc', p.color);
+      d.appendChild(bar);
+      pod.appendChild(d);
+    });
+    var st = $('#standings'); st.innerHTML = '';
+    list.forEach(function (p, i) {
+      var r = document.createElement('div'); r.className = 'prow' + (p.me ? ' me' : '');
+      var n0 = document.createElement('span'); n0.className = 'ptag'; n0.textContent = (i + 1); n0.style.color = 'var(--dim)'; n0.style.borderColor = 'var(--ln)'; r.appendChild(n0);
+      var d = document.createElement('span'); d.className = 'pdot'; d.style.background = p.color; r.appendChild(d);
+      var n = document.createElement('span'); n.className = 'pname'; n.textContent = p.name; r.appendChild(n);
+      if (p.me) { var t = document.createElement('span'); t.className = 'ptag'; t.textContent = 'ты'; r.appendChild(t); }
+      var s = document.createElement('span'); s.className = 'pscore'; s.textContent = p.score; r.appendChild(s);
+      st.appendChild(r);
+    });
+    $('#againBtn').textContent = (Net.room && !Net.isHost()) ? 'Попросить новый раунд' : 'Ещё раунд';
+    $('#results').hidden = false;
+    Confetti.start();
+    Sfx.fanfare(1); hapN('success');
+    if (game && game.score > C.best) { C.best = game.score; save(); updateStats(); }
+    pushFeed('Раунд окончен · победитель: ' + win.name, 'gold');
+  }
+
+  var Confetti = {
+    c: null, x: null, raf: 0, run: false, parts: [], w: 0, h: 0, last: 0,
+    start: function () {
+      if (!this.c) { this.c = $('#cfz'); this.x = this.c.getContext('2d'); }
+      var r = $('#results').getBoundingClientRect();
+      var d = Math.min(2, window.devicePixelRatio || 1);
+      this.w = Math.max(1, Math.round(r.width)); this.h = Math.max(1, Math.round(r.height));
+      this.c.width = this.w * d; this.c.height = this.h * d;
+      this.x.setTransform(d, 0, 0, d, 0, 0);
+      this.parts = [];
+      var cols = ['#ffd76a', '#25d5ff', '#ff3d8f', '#a8e830', '#9d7bff', '#ff6b35', '#0fd0b0', '#ffffff'];
+      for (var i = 0; i < 150; i++) {
+        this.parts.push({
+          x: rnd(0, this.w), y: rnd(-this.h, 0), w: rnd(5, 12), h: rnd(8, 16),
+          vy: rnd(70, 210), vx: rnd(-40, 40), rot: rnd(0, TAU), vr: rnd(-5, 5),
+          col: cols[i % cols.length], sw: rnd(0.6, 1.6)
+        });
+      }
+      if (this.run) { return; }
+      this.run = true; this.last = performance.now();
+      var self = this;
+      var loop = function (ts) {
+        if (!self.run) { return; }
+        var dt = clamp((ts - self.last) / 1000, 0, 0.05); self.last = ts;
+        var x = self.x;
+        x.clearRect(0, 0, self.w, self.h);
+        for (var i = 0; i < self.parts.length; i++) {
+          var p = self.parts[i];
+          p.y += p.vy * dt; p.x += p.vx * dt + Math.sin(p.y * 0.02) * p.sw;
+          p.rot += p.vr * dt;
+          if (p.y > self.h + 20) { p.y = -20; p.x = rnd(0, self.w); }
+          x.save(); x.translate(p.x, p.y); x.rotate(p.rot);
+          x.fillStyle = p.col; x.globalAlpha = 0.92;
+          x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.5 + 0.5 * Math.abs(Math.cos(p.rot))));
+          x.restore();
+        }
+        self.raf = requestAnimationFrame(loop);
+      };
+      this.raf = requestAnimationFrame(loop);
+    },
+    stop: function () {
+      this.run = false; cancelAnimationFrame(this.raf);
+      if (this.x) { this.x.clearRect(0, 0, this.w, this.h); }
+    }
+  };
+
+  /* ==== СОБЫТИЯ ДВИЖКА ==== */
+  function makeEvents(eng) {
+    return function (type, d) {
+      if (type === 'kick') {
+        if (!d.k.remote) { Net.kick(d.k.x / eng.w, d.k.y / eng.h, d.pts); }
+        if (d.bossHit) { pushFeed(d.k.remote ? (safeName(d.k.name) + ' пнул босса') : 'Ты пнул босса · +5', 'boss'); }
+        renderBossBar();
+      } else if (type === 'bossHit') {
+        var who = d.local ? C.nick : ((d.by && d.by.name) || 'Друг');
+        var to = d.local ? Net.selfId : (d.by && d.by.id);
+        if (Net.room && to) { Net.award(to, 5, 'hit', who); }
+        else if (d.local) { eng.score += 5; if (eng.onScore) { eng.onScore(eng.score); } }
+        renderBossBar(); renderRoster();
+      } else if (type === 'bossDown') {
+        var who2 = d.local ? C.nick : ((d.by && d.by.name) || 'Друг');
+        var to2 = d.local ? Net.selfId : (d.by && d.by.id);
+        if (Net.room && to2) { Net.award(to2, 50, 'down', who2); }
+        else if (d.local) { eng.score += 50; if (eng.onScore) { eng.onScore(eng.score); } }
+        showBanner('БАБАХ!', d.local ? 'ТЫ ДОБИЛ БОССА · +50' : (safeName(who2) + ' ДОБИЛ БОССА'));
+        pushFeed(safeName(who2) + ' добил босса +50', 'gold');
+        hapN('success'); renderBossBar(); renderRoster();
+      } else if (type === 'bossUp') {
+        showBanner(C.bossImg ? 'БОСС' : 'ЛЕВИАФАН', 'БОСС СНОВА НА АРЕНЕ');
+        Sfx.charge(eng.o.vol);
+        pushFeed('Босс вернулся в строй', 'boss'); renderBossBar();
+      }
+    };
+  }
+  preview.onEvent = makeEvents(preview);
+  preview.onScore = function () { renderRoster(); };
+  function onGameScore(n) {
+    $('#scoreN').textContent = n;
+    var p = $('#scorePill'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
+    renderRoster();
+  }
+  function setPause(v) {
+    if (!playing || !game || finished) { return; }
+    paused = v; $('#veil').hidden = !v; $('#hPause').classList.toggle('pz', v);
+    if (v) { game.stop(); if (Net.room) { toast('Пауза только у тебя — таймер комнаты идёт', 'warn'); } }
+    else { Round.lastTick = Date.now(); game.start(); }
+  }
+  var wakeLock = null;
+  function wakeOn() { if (navigator.wakeLock && navigator.wakeLock.request) { navigator.wakeLock.request('screen').then(function (s) { wakeLock = s; }).catch(function () { }); } }
+  function wakeOff() { if (wakeLock) { try { wakeLock.release(); } catch (e) { } wakeLock = null; } }
+
+  function play() {
+    if (playing) { return; }
+    playing = true; paused = false; finished = false; lastScroll = window.scrollY;
+    preview.stop(); swim.stop();
+    document.body.classList.add('playing');
+    $('#setup').hidden = true; $('#game').hidden = false; $('#veil').hidden = true; $('#results').hidden = true;
+    $('#hPause').classList.remove('pz');
+    if (C.sound) { Sfx.unlock(); }
+    Sfx.setMuted(!C.sound); syncSoundUI();
+    if (!game) {
+      game = new Engine($('#gcv'), { score: true, baseR: 26, vol: 1, top: 70, cursor: true, size: function () { return [window.innerWidth, window.innerHeight]; } });
+      game.onScore = onGameScore; game.onEvent = makeEvents(game); injectProfile(game);
+    }
+    game.authority = !Net.room || Net.isHost();
+    game.resize(); game.buildCustoms(); game.applySize(); game.restart(); game.start();
+    $('#scoreN').textContent = '0';
+    $('#feed').innerHTML = ''; renderRoster(); renderBossBar(); updateBossCard(); wakeOn();
+    if (Net.room && !Net.isHost()) {
+      Round.lastTick = Date.now();
+      clearInterval(Round.ticker); Round.ticker = setInterval(tickRound, 250);
+      Net.meta({ t: 'need' });
+      renderTimer();
+      pushFeed('Комната ' + Net.code + ' · таймер и босс от хоста', '');
+    } else {
+      startRound(C.roundTime);
+      if (Net.room) { Net.meta({ t: 'round', phase: 'reset', total: C.roundTime, left: C.roundTime }); }
+      pushFeed(Net.code ? ('Комната ' + Net.code + ' · пинки видны всем') : 'Соло-охота · пни босса', '');
+    }
+    if (inTG) {
+      if (ver('6.1')) { tg.BackButton.show(); }
+      if (ver('6.0')) { tg.MainButton.hide(); }
+      if (ver('8.0')) { try { tg.requestFullscreen(); } catch (e) { } }
+    } else { try { var rq = $('#game').requestFullscreen(); if (rq && rq.catch) { rq.catch(function () { }); } } catch (e) { } }
+    var hint = $('#hint');
+    hint.textContent = C.roundTime ? ('👟 Пни рыбку · успей за ' + fmtTime(C.roundTime)) : '👟 Пни рыбку · босс даёт +50 и взрыв';
+    hint.classList.add('show');
+    clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.classList.remove('show'); }, 4600);
+  }
+  function exitGame() {
+    if (!playing) { return; }
+    playing = false; paused = false; finished = false; stopHold(); stopRound();
+    if (game) { game.stop(); }
+    Sfx.stopAll(); wakeOff(); Confetti.stop();
+    $('#veil').hidden = true; $('#results').hidden = true; $('#timePill').hidden = true;
+    if (inTG) {
+      if (ver('6.1')) { tg.BackButton.hide(); }
+      if (ver('6.0')) { tg.MainButton.show(); }
+      if (ver('8.0')) { try { tg.exitFullscreen(); } catch (e) { } }
+    } else { try { if (document.fullscreenElement) { var rq = document.exitFullscreen(); if (rq && rq.catch) { rq.catch(function () { }); } } } catch (e) { } }
+    $('#game').hidden = true; $('#setup').hidden = false;
+    document.body.classList.remove('playing');
+    if (game && game.score > C.best) { C.best = game.score; save(); toast('Новый рекорд: ' + game.score + ' 🐾', 'ok'); hapN('success'); }
+    updateStats(); renderRoster(); preview.resize(); preview.start(); swim.start();
+    window.scrollTo(0, lastScroll);
+  }
+  function requestNewRound() {
+    if (Net.room && !Net.isHost()) {
+      Net.meta({ t: 'again' });
+      toast('Просьба отправлена хосту', 'ok');
+      return;
+    }
+    beginNewRound(true);
+  }
+
+  /* ==== НАСТРОЙКИ ==== */
   function setCount(n) { C.count = clamp(Math.round(n), 1, 24); $('#rN').value = C.count; $('#vN').textContent = C.count; paint($('#rN')); pushConfig(); save(); }
   $('#rN').oninput = function (e) { setCount(+e.target.value); };
   $('#nMinus').onclick = function () { setCount(C.count - 1); Sfx.click(); };
@@ -2021,6 +2778,13 @@ function Pad(canvas) {
   function bindRange(id, vid, key, fmt, after) {
     $(id).oninput = function (e) { C[key] = +e.target.value; $(vid).textContent = fmt ? fmt(C[key]) : e.target.value; paint(e.target); if (after) { after(); } save(); };
   }
+  bindRange('#rT', '#vT', 'roundTime', function (v) { return v ? fmtTime(v) : '∞'; }, function () {
+    if (playing && !finished && (!Net.room || Net.isHost())) {
+      startRound(C.roundTime);
+      if (Net.room) { Net.meta({ t: 'round', phase: 'reset', total: C.roundTime, left: C.roundTime }); }
+      pushFeed('Время раунда: ' + (C.roundTime ? fmtTime(C.roundTime) : 'без таймера'), 'gold');
+    }
+  });
   bindRange('#rR', '#vR', 'react', function (v) { return '×' + v.toFixed(1); }, updateStats);
   bindRange('#rK', '#vK', 'kick', function (v) { return '×' + v.toFixed(1); });
   bindRange('#rS', '#vS', 'size', sizeLabel, function () { preview.applySize(); if (game) { game.applySize(); } });
@@ -2031,6 +2795,21 @@ function Pad(canvas) {
   $('#tBoss').onchange = function (e) { C.boss = e.target.checked; pushConfig(); save(); Sfx.click(); };
   $('#tEsc').onchange = function (e) { C.escape = e.target.checked; save(); Sfx.click(); };
   $('#tCus').onchange = function (e) { C.useCustom = e.target.checked; preview.assign(); if (game) { game.assign(); } updateStats(); save(); };
+  $('#tSync').onchange = function (e) {
+    C.syncFish = e.target.checked; save();
+    if (!C.syncFish) {
+      SHARED.fish = []; SHARED.seen = {}; SHARED.bossFrom = '';
+      rebuildCustoms(); renderGallery(); updateBossCard(); updateStats();
+      toast('Общие рыбки выключены — играешь своей стаей', 'warn');
+    } else {
+      toast('Рыбки и босс снова общие в комнате', 'ok');
+      if (Net.room) {
+        C.fishIds.forEach(function (id, i) { if (C.fishImgs[i]) { Net.publishFish(id, C.fishImgs[i]); } });
+        if (C.bossImg) { Net.publishBoss(C.bossImg); }
+      }
+    }
+    Sfx.click();
+  };
   function toggleSound() { C.sound = !C.sound; if (C.sound) { Sfx.unlock(); } Sfx.setMuted(!C.sound); syncSoundUI(); save(); if (C.sound) { Sfx.click(); } }
   $('#tSnd').onchange = function (e) { C.sound = e.target.checked; if (C.sound) { Sfx.unlock(); } Sfx.setMuted(!C.sound); syncSoundUI(); save(); };
   $('#sndTop').onclick = toggleSound;
@@ -2038,16 +2817,26 @@ function Pad(canvas) {
   $('#rndBtn').onclick = function () {
     C.count = 4 + rndi(13); C.react = +rnd(1, 2.6).toFixed(1); C.size = +rnd(0.8, 1.4).toFixed(2);
     C.chaos = +rnd(0.6, 1.7).toFixed(1); C.kick = +rnd(0.8, 1.6).toFixed(1); C.bossHP = 3 + rndi(9); C.bossResp = 5 + rndi(10);
-    if (C.fishImgs.length) { C.share = 10 * (3 + rndi(5)); }
+    C.roundTime = pick([60, 90, 120, 180, 240, 300]);
+    if (C.fishImgs.length || SHARED.fish.length) { C.share = 10 * (3 + rndi(5)); }
     syncUI(); pushConfig(); save(); Sfx.unlock(); Sfx.click(); toast('Случайная арена готова 🎲', 'ok');
   };
   $('#rstBtn').onclick = function () {
-    var keys = ['count', 'react', 'size', 'chaos', 'share', 'kick', 'bossHP', 'bossResp', 'boss', 'escape', 'useCustom'], before = {};
+    var keys = ['count', 'react', 'size', 'chaos', 'share', 'kick', 'bossHP', 'bossResp', 'boss', 'escape', 'useCustom', 'roundTime', 'bossImg'], before = {};
     keys.forEach(function (k) { before[k] = C[k]; C[k] = DEF[k]; });
+    SHARED.bossFrom = '';
     syncUI(); pushConfig(); save();
-    toast('Настройки сброшены', '', { label: 'Вернуть', fn: function () { keys.forEach(function (k) { C[k] = before[k]; }); syncUI(); pushConfig(); save(); } });
+    if (Net.room) { Net.resetBoss(); }
+    toast('Настройки сброшены', '', {
+      label: 'Вернуть', fn: function () {
+        keys.forEach(function (k) { C[k] = before[k]; });
+        syncUI(); pushConfig(); save();
+        if (Net.room && C.bossImg) { Net.publishBoss(C.bossImg); }
+      }
+    });
   };
 
+  /* ==== ПАЛИТРЫ И КИСТЬ ==== */
   function buildPal(row, onPick, initial, colors) {
     (colors || PAL.map(function (p) { return p.a; })).forEach(function (col) {
       var b = document.createElement('button');
@@ -2066,7 +2855,10 @@ function Pad(canvas) {
   }
   buildPal($('#pal'), function (c) { setBrushColor(c); }, C.color);
   buildPal($('#olPal'), function (c) { PT.o.col = c; markPal($('#olPal'), c); scheduleTrace(); }, PT.o.col);
-  buildPal($('#myPal'), function (c) { C.myColor = c; markPal($('#myPal'), c); save(); renderRoster(); if (Net.room) { Net.sendHi({ n: C.nick, c: C.myColor, s: playing ? game.score : preview.score }); } }, C.myColor, PCOL);
+  buildPal($('#myPal'), function (c) {
+    C.myColor = c; markPal($('#myPal'), c); save(); renderRoster();
+    if (Net.room) { Net.sendHi({ n: C.nick, c: C.myColor, s: (playing && game ? game.score : preview.score) }); }
+  }, C.myColor, PCOL);
   function setBrushColor(c) {
     C.color = c; pad.color = c; pad.erasing = false;
     $('#eraserBtn').classList.remove('on'); markPal($('#pal'), c);
@@ -2089,16 +2881,26 @@ function Pad(canvas) {
     if (C.fishImgs.length >= MAXFISH) { toast('Максимум ' + MAXFISH + ' — удали лишнюю', 'warn'); return; }
     var k = Math.min(1, 340 / Math.max(c.width, c.height));
     if (k < 1) { var s = mkc(c.width * k, c.height * k); s.getContext('2d').drawImage(c, 0, 0, s.width, s.height); c = s; }
-    C.fishImgs.push(exportCv(c)); C.fishKind.push('draw');
-    save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); } updateStats();
-    toast('Рыбка сохранена и уже плавает 🐟', 'ok'); Sfx.unlock(); Sfx.pluck(880, 0.8);
+    var url = exportCv(c), id = genId('f');
+    C.fishImgs.push(url); C.fishKind.push('draw'); C.fishIds.push(id);
+    save(); renderGallery(); rebuildCustoms(); updateStats();
+    Net.publishFish(id, url);
+    toast(Net.room ? 'Рыбка сохранена и улетела всем в комнате 🐟' : 'Рыбка сохранена и уже плавает 🐟', 'ok');
+    Sfx.unlock(); Sfx.pluck(880, 0.8);
   };
+
+  /* ==== ГАЛЕРЕЯ · свои + рыбки друзей ==== */
   function renderGallery() {
-    var host = $('#gallery'); host.innerHTML = '';
+    var host = $('#gallery'); if (!host) { return; }
+    host.innerHTML = '';
     $('#galN').textContent = C.fishImgs.length + '/' + MAXFISH;
-    if (!C.fishImgs.length) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = 'Пока пусто. Сфоткай рыбку или нарисуй — она сразу появится здесь и в аквариуме 🎨'; host.appendChild(e); return; }
+    if (!C.fishImgs.length && !SHARED.fish.length) {
+      var e = document.createElement('div'); e.className = 'empty';
+      e.textContent = 'Пока пусто. Сфоткай рыбку или нарисуй — она сразу появится здесь, в аквариуме и у всех в комнате 🎨';
+      host.appendChild(e); return;
+    }
     C.fishImgs.forEach(function (src, i) {
-      var it = document.createElement('div'); it.className = 'gi' + (i === PT.slot ? ' live' : '');
+      var it = document.createElement('div'); it.className = 'gi' + (i === PT.slot && PT.target === 'fish' ? ' live' : '');
       var im = document.createElement('img'); im.src = src; im.alt = 'Рыбка ' + (i + 1); it.appendChild(im);
       var tg2 = document.createElement('span'); tg2.className = 'tagm'; tg2.textContent = (C.fishKind[i] === 'photo') ? 'фото' : 'рисунок'; it.appendChild(tg2);
       var tools = document.createElement('div'); tools.className = 'gt';
@@ -2108,44 +2910,109 @@ function Pad(canvas) {
       var dl = document.createElement('button'); dl.className = 'del'; dl.title = 'Удалить';
       dl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
       dl.onclick = function () {
-        var rem = C.fishImgs.splice(i, 1)[0], kind = C.fishKind.splice(i, 1)[0];
+        var rem = C.fishImgs.splice(i, 1)[0], kind = C.fishKind.splice(i, 1)[0], rid = C.fishIds.splice(i, 1)[0];
         if (PT.slot === i) { PT.slot = -1; } else if (PT.slot > i) { PT.slot--; }
-        save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); } updateStats();
-        toast('Рыбка удалена', '', { label: 'Вернуть', fn: function () { var at = Math.min(i, C.fishImgs.length); C.fishImgs.splice(at, 0, rem); C.fishKind.splice(at, 0, kind); save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); } updateStats(); } });
+        Net.removeFish(rid);
+        save(); renderGallery(); rebuildCustoms(); updateStats();
+        toast('Рыбка удалена', '', {
+          label: 'Вернуть', fn: function () {
+            var at = Math.min(i, C.fishImgs.length);
+            C.fishImgs.splice(at, 0, rem); C.fishKind.splice(at, 0, kind); C.fishIds.splice(at, 0, rid);
+            save(); renderGallery(); rebuildCustoms(); updateStats(); Net.publishFish(rid, rem);
+          }
+        });
       };
       tools.appendChild(ed); tools.appendChild(dl); it.appendChild(tools); host.appendChild(it);
     });
+    SHARED.fish.forEach(function (f) {
+      var it = document.createElement('div'); it.className = 'gi remote';
+      var im = document.createElement('img'); im.src = f.url; im.alt = 'Рыбка ' + f.name; it.appendChild(im);
+      var tg2 = document.createElement('span'); tg2.className = 'tagm'; tg2.textContent = f.name; it.appendChild(tg2);
+      var tools = document.createElement('div'); tools.className = 'gt';
+      var cp = document.createElement('button'); cp.className = 'edt'; cp.title = 'Забрать себе';
+      cp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>';
+      cp.onclick = function () {
+        if (C.fishImgs.length >= MAXFISH) { toast('Коллекция заполнена — удали свою рыбку', 'warn'); return; }
+        var id = genId('f');
+        C.fishImgs.push(f.url); C.fishKind.push('photo'); C.fishIds.push(id);
+        save(); renderGallery(); rebuildCustoms(); updateStats(); Net.publishFish(id, f.url);
+        toast('Рыбка ' + f.name + ' теперь и твоя 🐟', 'ok'); Sfx.pluck(760, 0.7);
+      };
+      tools.appendChild(cp); it.appendChild(tools); host.appendChild(it);
+    });
   }
 
+  /* ==== ФОТО-РЕДАКТОР · цель рыбка/босс ==== */
   function showTraceTools(v) { $('#traceTools').hidden = !v; }
+  function setTarget(t) {
+    PT.target = t;
+    $('#tgtFish').classList.toggle('on', t === 'fish');
+    $('#tgtBoss').classList.toggle('on', t === 'boss');
+    $('#addPhotoBtn').textContent = t === 'boss' ? '👑 Назначить боссом' : 'Добавить копию в стаю';
+    $('#dropPhotoBtn').textContent = t === 'boss' ? 'Убрать фото босса' : 'Убрать';
+    if (t === 'boss') { PT.slot = -1; }
+    $('#photoNote').textContent = t === 'boss'
+      ? 'Цель — босс. Загрузи фото игрушки: она станет боссом в короне у всех в комнате.'
+      : 'Цель — рыбка. Вырезка попадёт в стаю и улетит друзьям в комнате.';
+    swim.draw();
+    if (PT.has) { scheduleTrace(); }
+    Sfx.click();
+  }
+  $('#tgtFish').onclick = function () { setTarget('fish'); };
+  $('#tgtBoss').onclick = function () { setTarget('boss'); };
+  $('#bossReset').onclick = function () {
+    applyBossUrl('', '');
+    Net.resetBoss();
+    toast('Босс снова стандартный ЛЕВИАФАН', 'ok');
+    Sfx.click();
+  };
   function bindTrace(id, vid, key, fmt) { var el = $(id); el.oninput = function () { PT.o[key] = +el.value; $(vid).textContent = fmt ? fmt(+el.value) : el.value; paint(el); scheduleTrace(); }; }
   bindTrace('#rThr', '#vThr', 'thr');
   bindTrace('#rSm', '#vSm', 'sm');
   bindTrace('#rGr', '#vGr', 'gr', function (v) { return (v > 0 ? '+' : '') + v; });
   bindTrace('#rOl', '#vOl', 'ol');
-  $('#styleSel').onchange = function (e) { PT.o.style = e.target.value; if (e.target.value === 'neon' && !PT.o.eye) { PT.o.eye = true; $('#tEye').checked = true; } scheduleTrace(); };
+  $('#styleSel').onchange = function (e) { PT.o.style = e.target.value; if (e.target.value === 'neon' && !PT.o.eye && PT.target === 'fish') { PT.o.eye = true; $('#tEye').checked = true; } scheduleTrace(); };
   $('#tRot').onchange = function (e) { PT.o.rot = e.target.checked; scheduleTrace(); };
   $('#tEye').onchange = function (e) { PT.o.eye = e.target.checked; scheduleTrace(); };
   $('#flipBtn').onclick = function () { PT.o.flip = !PT.o.flip; Sfx.click(); scheduleTrace(); };
   $('#retraceBtn').onclick = function () { Sfx.click(); ptTrace(); toast('Контур пересканирован', 'ok'); };
-  $('#toPadBtn').onclick = function () { if (!PT.url) { toast('Сначала загрузи фото', 'warn'); return; } pad.put(PT.url, function () { $('#ed').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('Фото-рыбка на холсте', 'ok'); }); };
+  $('#toPadBtn').onclick = function () { if (!PT.url) { toast('Сначала загрузи фото', 'warn'); return; } pad.put(PT.url, function () { $('#ed').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('Вырезка на холсте', 'ok'); }); };
   $('#dropPhotoBtn').onclick = function () {
-    if (PT.slot >= 0) {
-      var i = PT.slot, rem = C.fishImgs.splice(i, 1)[0], kind = C.fishKind.splice(i, 1)[0];
-      PT.slot = -1; save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); } updateStats();
-      toast('Фото-рыбка убрана', '', { label: 'Вернуть', fn: function () { C.fishImgs.splice(i, 0, rem); C.fishKind.splice(i, 0, kind); PT.slot = i; save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); } updateStats(); } });
+    if (PT.target === 'boss') {
+      applyBossUrl('', ''); Net.resetBoss();
+      toast('Фото босса убрано', 'ok');
+    } else if (PT.slot >= 0) {
+      var i = PT.slot, rem = C.fishImgs.splice(i, 1)[0], kind = C.fishKind.splice(i, 1)[0], rid = C.fishIds.splice(i, 1)[0];
+      PT.slot = -1; Net.removeFish(rid);
+      save(); renderGallery(); rebuildCustoms(); updateStats();
+      toast('Фото-рыбка убрана', '', {
+        label: 'Вернуть', fn: function () {
+          C.fishImgs.splice(i, 0, rem); C.fishKind.splice(i, 0, kind); C.fishIds.splice(i, 0, rid);
+          PT.slot = i; save(); renderGallery(); rebuildCustoms(); updateStats(); Net.publishFish(rid, rem);
+        }
+      });
     }
     PT.has = false; PT.url = null; showTraceTools(false); drawSrcView(null); swim.set(null); swim.stop();
   };
   $('#addPhotoBtn').onclick = function () {
     if (!PT.url) { toast('Сначала загрузи фото', 'warn'); return; }
+    if (PT.target === 'boss') {
+      applyBossUrl(PT.url, ''); Net.publishBoss(PT.url);
+      toast(Net.room ? 'Новый босс у всей комнаты 👑' : 'Новый босс готов 👑', 'ok');
+      Sfx.charge(0.8);
+      return;
+    }
     if (C.fishImgs.length >= MAXFISH) { toast('Максимум ' + MAXFISH + ' рыбок', 'warn'); return; }
-    C.fishImgs.push(PT.url); C.fishKind.push('photo'); PT.slot = C.fishImgs.length - 1;
-    save(); renderGallery(); preview.buildCustoms(); if (game) { game.buildCustoms(); } updateStats(); toast('Копия в стае 🐟', 'ok');
+    var id = genId('f');
+    C.fishImgs.push(PT.url); C.fishKind.push('photo'); C.fishIds.push(id);
+    PT.slot = C.fishImgs.length - 1;
+    save(); renderGallery(); rebuildCustoms(); updateStats(); Net.publishFish(id, PT.url);
+    toast('Копия в стае 🐟', 'ok');
   };
   function afterPhoto(ok) {
     if (!ok) { return; }
-    PT.slot = -1; showTraceTools(true);
+    if (PT.target === 'fish') { PT.slot = -1; }
+    showTraceTools(true);
     $('#rThr').value = PT.o.thr; $('#vThr').textContent = PT.o.thr;
     $('#rSm').value = PT.o.sm; $('#vSm').textContent = PT.o.sm;
     $('#rGr').value = PT.o.gr; $('#vGr').textContent = '+' + PT.o.gr;
@@ -2153,7 +3020,8 @@ function Pad(canvas) {
     $('#styleSel').value = PT.o.style; $('#tRot').checked = PT.o.rot; $('#tEye').checked = PT.o.eye;
     ['#rThr', '#rSm', '#rGr', '#rOl'].forEach(function (s) { paint($(s)); });
     markPal($('#olPal'), PT.o.col);
-    ptTrace(); Sfx.shutter(); toast('Контур найден — рыбка уже в стае ✨', 'ok');
+    ptTrace(); Sfx.shutter();
+    toast(PT.target === 'boss' ? 'Босс найден и уже в короне 👑' : 'Контур найден — рыбка уже в стае ✨', 'ok');
     setTimeout(function () { $('#photo').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
   }
   function loadFile(file) {
@@ -2180,9 +3048,19 @@ function Pad(canvas) {
     var id = x.getImageData(0, 0, w, h), d = id.data;
     for (var i = 0; i < d.length; i += 4) { var n = (Math.random() - 0.5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
     x.putImageData(id, 0, 0);
-    x.save(); x.translate(w * 0.5, h * 0.52); x.rotate(-0.22);
+    x.save(); x.translate(w * 0.5, h * 0.54); x.rotate(-0.2);
     x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 18; x.shadowOffsetY = 8;
-    drawFish(x, { r: 78, pal: pick(PAL), phase: 0.6, wigF: 6, state: 'swim', shape: rndi(3) }, 0.4);
+    if (PT.target === 'boss') {
+      var pal = { a: '#4a3a7a', b: '#7a5cc0' };
+      drawFish(x, { r: 96, pal: pal, phase: 0.6, wigF: 6, state: 'swim', shape: 1 }, 0.4);
+      x.shadowBlur = 0; x.fillStyle = '#6c4bb0';
+      for (var s = 0; s < 5; s++) {
+        var px = 60 - s * 30;
+        x.beginPath(); x.moveTo(px + 12, -46); x.lineTo(px, -46 - 34 - Math.sin(s) * 6); x.lineTo(px - 12, -44); x.closePath(); x.fill();
+      }
+    } else {
+      drawFish(x, { r: 78, pal: pick(PAL), phase: 0.6, wigF: 6, state: 'swim', shape: rndi(3) }, 0.4);
+    }
     x.restore();
     var vg = x.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, h * 0.9);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.22)');
@@ -2190,7 +3068,11 @@ function Pad(canvas) {
     afterPhoto(ptLoad(c, w, h));
   };
 
-  $('#nick').oninput = function (e) { C.nick = safeName(e.target.value); save(); renderRoster(); if (Net.room) { Net.sendHi({ n: C.nick, c: C.myColor, s: playing ? game.score : preview.score }); } };
+  /* ==== КОМНАТА ==== */
+  $('#nick').oninput = function (e) {
+    C.nick = safeName(e.target.value); save(); renderRoster();
+    if (Net.room) { Net.sendHi({ n: C.nick, c: C.myColor, s: (playing && game ? game.score : preview.score) }); }
+  };
   $('#tgApp').oninput = function (e) { C.tgApp = e.target.value.trim(); save(); };
   function genCode() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for (var i = 0; i < 5; i++) { s += a[rndi(a.length)]; } return s; }
   $('#newBtn').onclick = function () { if (C.sound) { Sfx.unlock(); } Net.join(genCode()); };
@@ -2221,88 +3103,15 @@ function Pad(canvas) {
     };
   });
 
-  function makeEvents(eng) {
-    return function (type, d) {
-      if (type === 'kick') {
-        if (!d.k.remote) { Net.kick(d.k.x / eng.w, d.k.y / eng.h, d.pts); }
-        if (d.bossHit) { pushFeed(d.k.remote ? (safeName(d.k.name) + ' пнул босса') : 'Ты пнул ЛЕВИАФАНА · +5', 'boss'); }
-        renderBossBar();
-      } else if (type === 'bossHit') {
-        var who = d.local ? C.nick : ((d.by && d.by.name) || 'Друг');
-        var to = d.local ? Net.selfId : (d.by && d.by.id);
-        if (Net.room && to) { Net.award(to, 5, 'hit', who); }
-        else if (d.local) { eng.score += 5; if (eng.onScore) { eng.onScore(eng.score); } }
-        renderBossBar(); renderRoster();
-      } else if (type === 'bossDown') {
-        var who2 = d.local ? C.nick : ((d.by && d.by.name) || 'Друг');
-        var to2 = d.local ? Net.selfId : (d.by && d.by.id);
-        if (Net.room && to2) { Net.award(to2, 50, 'down', who2); }
-        else if (d.local) { eng.score += 50; if (eng.onScore) { eng.onScore(eng.score); } }
-        showBanner('БАБАХ!', d.local ? 'ТЫ ДОБИЛ БОССА · +50' : (safeName(who2) + ' ДОБИЛ БОССА'));
-        pushFeed(safeName(who2) + ' добил ЛЕВИАФАНА +50', 'gold');
-        hapN('success'); renderBossBar(); renderRoster();
-      } else if (type === 'bossUp') {
-        showBanner('ЛЕВИАФАН', 'БОСС СНОВА НА АРЕНЕ'); Sfx.charge(eng.o.vol);
-        pushFeed('Босс вернулся в строй', 'boss'); renderBossBar();
-      }
-    };
-  }
-  preview.onEvent = makeEvents(preview);
-  preview.onScore = function () { renderRoster(); };
-  function onGameScore(n) { $('#scoreN').textContent = n; var p = $('#scorePill'); p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); renderRoster(); }
-  function setPause(v) { if (!playing || !game) { return; } paused = v; $('#veil').hidden = !v; $('#hPause').classList.toggle('pz', v); if (v) { game.stop(); } else { game.start(); } }
-  var wakeLock = null;
-  function wakeOn() { if (navigator.wakeLock && navigator.wakeLock.request) { navigator.wakeLock.request('screen').then(function (s) { wakeLock = s; }).catch(function () { }); } }
-  function wakeOff() { if (wakeLock) { try { wakeLock.release(); } catch (e) { } wakeLock = null; } }
-
-  function play() {
-    if (playing) { return; }
-    playing = true; paused = false; lastScroll = window.scrollY;
-    preview.stop(); swim.stop();
-    document.body.classList.add('playing');
-    $('#setup').hidden = true; $('#game').hidden = false; $('#veil').hidden = true;
-    $('#hPause').classList.remove('pz');
-    if (C.sound) { Sfx.unlock(); }
-    Sfx.setMuted(!C.sound); syncSoundUI();
-    if (!game) {
-      game = new Engine($('#gcv'), { score: true, baseR: 26, vol: 1, top: 70, cursor: true, size: function () { return [window.innerWidth, window.innerHeight]; } });
-      game.onScore = onGameScore; game.onEvent = makeEvents(game); injectProfile(game);
-    }
-    game.authority = Net.isHost();
-    game.resize(); game.buildCustoms(); game.applySize(); game.restart(); game.start();
-    $('#feed').innerHTML = ''; renderRoster(); renderBossBar(); wakeOn();
-    if (inTG) {
-      if (ver('6.1')) { tg.BackButton.show(); }
-      if (ver('6.0')) { tg.MainButton.hide(); }
-      if (ver('8.0')) { try { tg.requestFullscreen(); } catch (e) { } }
-    } else { try { var rq = $('#game').requestFullscreen(); if (rq && rq.catch) { rq.catch(function () { }); } } catch (e) { } }
-    var hint = $('#hint'); hint.classList.add('show');
-    clearTimeout(hintTimer); hintTimer = setTimeout(function () { hint.classList.remove('show'); }, 4600);
-    pushFeed(Net.code ? ('Комната ' + Net.code + ' · пинки видны всем') : 'Соло-охота · пни босса', '');
-  }
-  function exitGame() {
-    if (!playing) { return; }
-    playing = false; paused = false; stopHold();
-    if (game) { game.stop(); }
-    Sfx.stopAll(); wakeOff();
-    $('#veil').hidden = true;
-    if (inTG) {
-      if (ver('6.1')) { tg.BackButton.hide(); }
-      if (ver('6.0')) { tg.MainButton.show(); }
-      if (ver('8.0')) { try { tg.exitFullscreen(); } catch (e) { } }
-    } else { try { if (document.fullscreenElement) { var rq = document.exitFullscreen(); if (rq && rq.catch) { rq.catch(function () { }); } } } catch (e) { } }
-    $('#game').hidden = true; $('#setup').hidden = false;
-    document.body.classList.remove('playing');
-    if (game && game.score > C.best) { C.best = game.score; save(); toast('Новый рекорд: ' + game.score + ' 🐾', 'ok'); hapN('success'); }
-    updateStats(); renderRoster(); preview.resize(); preview.start(); swim.start();
-    window.scrollTo(0, lastScroll);
-  }
+  /* ==== КНОПКИ ИГРЫ ==== */
   $('#playTop').onclick = play;
   $('#playMain').onclick = play;
   $('#resumeBtn').onclick = function () { setPause(false); };
   $('#veilExit').onclick = exitGame;
   $('#hPause').onclick = function () { setPause(!paused); };
-  $('#hRestart').onclick = function () { if (game) { game.restart(); if (paused) { setPause(false); } renderBossBar(); pushFeed('Арена перезапущена', ''); } };
+  $('#hRestart').onclick = function () { requestNewRound(); };
+  $('#againBtn').onclick = function () { requestNewRound(); };
+  $('#resExit').onclick = exitGame;
   var RING = 138, holding = false, holdStart = 0, holdRaf = 0;
   function holdTick() {
     if (!holding) { return; }
@@ -2316,20 +3125,26 @@ function Pad(canvas) {
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { $('#exit').addEventListener(ev, stopHold); });
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && playing) { exitGame(); }
-    if (playing && (e.key === ' ' || e.key === 'p')) { e.preventDefault(); setPause(!paused); }
+    if (playing && !finished && (e.key === ' ' || e.key === 'p')) { e.preventDefault(); setPause(!paused); }
+    if (playing && finished && e.key === 'Enter') { e.preventDefault(); requestNewRound(); }
   });
-  document.addEventListener('fullscreenchange', function () { if (!inTG && !document.fullscreenElement && playing) { exitGame(); } });
+  document.addEventListener('fullscreenchange', function () { if (!inTG && !document.fullscreenElement && playing && !finished) { exitGame(); } });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) { preview.stop(); swim.stop(); if (game) { game.stop(); } if (Sfx.ctx) { Sfx.ctx.suspend(); } wakeOff(); }
-    else { if (Sfx.ctx && C.sound) { Sfx.ctx.resume(); } if (playing) { if (game && !paused) { game.start(); wakeOn(); } } else { preview.start(); swim.start(); } }
+    else {
+      Round.lastTick = Date.now();
+      if (Sfx.ctx && C.sound) { Sfx.ctx.resume(); }
+      if (playing) { if (game && !paused && !finished) { game.start(); wakeOn(); } }
+      else { preview.start(); swim.start(); }
+    }
   });
   setInterval(function () {
     if (playing && game) {
       renderBossBar();
       var c = $('#combo');
-      if (game.combo >= 10) { c.textContent = 'СЕРИЯ ×' + clamp(1 + Math.floor(game.combo / 10), 1, 5) + ' · ' + game.combo; c.classList.add('show'); }
+      if (game.combo >= 10 && !finished) { c.textContent = 'СЕРИЯ ×' + clamp(1 + Math.floor(game.combo / 10), 1, 5) + ' · ' + game.combo; c.classList.add('show'); }
       else { c.classList.remove('show'); }
-      game.authority = Net.isHost();
+      game.authority = !Net.room || Net.isHost();
     }
   }, 220);
   setInterval(function () { if (Net.room) { renderRoster(); } }, 1500);
@@ -2339,6 +3154,7 @@ function Pad(canvas) {
     var w = $('#padw').clientWidth;
     if (w > 0) { $('#padw').style.height = Math.round(w * 420 / 720) + 'px'; }
     if (playing) { if (game) { game.resize(); } } else { preview.resize(); swim.resize(); }
+    if (Confetti.run) { Confetti.start(); }
   }
   var resizeTimer = 0;
   window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(fit, 90); });
@@ -2364,6 +3180,7 @@ function Pad(canvas) {
   markPal($('#olPal'), PT.o.col);
   markPal($('#myPal'), C.myColor);
   syncBrushUI(); syncUI(); renderGallery(); drawSrcView(null); swim.draw();
+  setTarget('fish');
   Net.setStatus('solo', 'Соло');
   requestAnimationFrame(function () {
     preview.resize(); preview.buildCustoms(); preview.setCount(C.count); preview.applySize(); preview.syncBoss(); preview.start();
@@ -2379,230 +3196,6 @@ function Pad(canvas) {
   })();
 
   window.__ok = true;
-})();
-</script>
-<!-- ================= ОБЩЕЕ ПОЛЕ РЫБОК · дописываемый блок ================= -->
-<script>
-(function () {
-  'use strict';
-  var $ = function (s) { return document.querySelector(s); };
-  var TAU = Math.PI * 2;
-  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function mkc(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; }
-
-  var POOL_KEY = 'catfish.pool.v1';
-  var LS_KEY_C = 'catfish.v7';
-  var MAX_POOL = 10;
-  var pool = [];
-  try { pool = JSON.parse(localStorage.getItem(POOL_KEY) || '[]') || []; } catch (e) { pool = []; }
-  if (!Array.isArray(pool)) pool = [];
-  function savePool() { try { localStorage.setItem(POOL_KEY, JSON.stringify(pool.slice(-MAX_POOL))); } catch (e) { } }
-
-  var st = document.createElement('style');
-  st.textContent = '#stage,#game{position:relative}.cf-tag{position:absolute;right:10px;top:10px;z-index:3;padding:6px 11px;border-radius:999px;background:rgba(5,16,32,.72);border:1px solid rgba(168,232,48,.45);color:#d3ff8a;font:800 11px system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(6px)}#stage .cf-tag{top:auto;bottom:44px}';
-  document.head.appendChild(st);
-
-  function mkOverlay(parentId) {
-    var p = document.getElementById(parentId); if (!p) return null;
-    var c = document.createElement('canvas');
-    c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
-    p.appendChild(c);
-    var tag = document.createElement('span'); tag.className = 'cf-tag'; tag.hidden = true; p.appendChild(tag);
-    return { c: c, x: c.getContext('2d'), w: 0, h: 0, p: p, tag: tag };
-  }
-  var ovGame = mkOverlay('game'), ovPrev = mkOverlay('stage');
-  function sizeOv(o) {
-    if (!o) return;
-    var r = o.p.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
-    if (w < 10 || h < 10) return;
-    var d = Math.min(2, window.devicePixelRatio || 1);
-    o.w = w; o.h = h; o.c.width = w * d; o.c.height = h * d; o.x.setTransform(d, 0, 0, d, 0, 0);
-  }
-
-  /* ---------- рыбки общего поля ---------- */
-  var field = [];
-  var imgOf = {};
-  function getImg(src) { var im = imgOf[src]; if (!im) { im = new Image(); im.src = src; imgOf[src] = im; } return im; }
-  function addField(entry) {
-    if (!entry || !entry.url) return;
-    for (var i = 0; i < field.length; i++) if (field[i].id === entry.id) return;
-    field.push({
-      id: entry.id, img: getImg(entry.url), owner: entry.owner || '', name: entry.name || 'Гость', color: entry.color || '#a8e830',
-      x: rnd(0.15, 0.85), y: rnd(0.2, 0.75), heading: rnd(0, TAU), tH: 0, speed: rnd(0.05, 0.11), tS: 0.08,
-      turnT: rnd(0.5, 2), phase: rnd(0, TAU), r: 0.055, dartT: 0, curve: 0, born: performance.now()
-    });
-  }
-  pool.forEach(function (e) { if (e.owner !== SELF_ID_PLACEHOLDER) addField(e); });
-
-  function scatter(nx, ny) {
-    for (var i = 0; i < field.length; i++) {
-      var f = field[i], dx = f.x - nx, dy = f.y - ny, rr = 0.16;
-      if (dx * dx + dy * dy < rr * rr) {
-        f.heading = Math.atan2(dy, dx) + rnd(-0.3, 0.3); f.tH = f.heading;
-        f.dartT = rnd(0.4, 0.7); f.speed = rnd(0.35, 0.6); f.curve = rnd(-1, 1);
-      }
-    }
-  }
-
-  var t0 = performance.now();
-  function drawField(o, now) {
-    if (!o || !o.w) return;
-    var x = o.x, t = (now - t0) / 1000;
-    x.clearRect(0, 0, o.w, o.h);
-    for (var i = 0; i < field.length; i++) {
-      var f = field[i];
-      f.turnT -= 0.016;
-      if (f.turnT <= 0) { f.turnT = rnd(0.8, 2.4); f.tH = f.heading + rnd(-1.4, 1.4); f.tS = rnd(0.05, 0.11); }
-      if (f.dartT > 0) { f.dartT -= 0.016; f.heading += f.curve * 0.016; f.speed += (0.08 - f.speed) * 0.05; }
-      else f.speed += (f.tS - f.speed) * 0.03;
-      var d = ((f.tH - f.heading + Math.PI * 3) % TAU) - Math.PI; f.heading += d * 0.04;
-      f.x += Math.cos(f.heading) * f.speed * 0.016;
-      f.y += Math.sin(f.heading) * f.speed * 0.016 + Math.sin(t * 1.6 + f.phase) * 0.0004;
-      if (f.x < 0.06) { f.x = 0.06; f.heading = Math.PI - f.heading; f.tH = f.heading; }
-      if (f.x > 0.94) { f.x = 0.94; f.heading = Math.PI - f.heading; f.tH = f.heading; }
-      if (f.y < 0.1) { f.y = 0.1; f.heading = -f.heading; f.tH = f.heading; }
-      if (f.y > 0.9) { f.y = 0.9; f.heading = -f.heading; f.tH = f.heading; }
-
-      var im = f.img;
-      if (!im.complete || !im.naturalWidth) continue;
-      var px = f.x * o.w, py = f.y * o.h;
-      var dw = o.w * f.r * 2.6, dh = dw * im.height / im.width;
-      if (dh > o.h * 0.3) { dh = o.h * 0.3; dw = dh * im.width / im.height; }
-      var dir = Math.cos(f.heading) >= 0 ? 1 : -1;
-      var wig = Math.sin(t * 6 + f.phase);
-      x.save(); x.translate(px, py); x.scale(dir, 1); x.rotate(wig * 0.08); x.scale(1, 1 + wig * 0.05);
-      x.globalAlpha = 0.35; x.shadowColor = f.color; x.shadowBlur = 18;
-      x.drawImage(im, -dw / 2, -dh / 2, dw, dh);
-      x.shadowBlur = 0; x.globalAlpha = 1;
-      x.drawImage(im, -dw / 2, -dh / 2, dw, dh);
-      x.restore();
-      var age = (now - f.born) / 1000;
-      if (age < 4) {
-        x.save(); x.globalAlpha = clamp(1 - (age - 2.6) / 1.4, 0, 1);
-        x.font = '800 11px system-ui,sans-serif'; x.textAlign = 'center';
-        x.lineWidth = 3; x.strokeStyle = 'rgba(4,10,22,.85)'; x.strokeText(f.name, px, py - dh / 2 - 8);
-        x.fillStyle = f.color; x.fillText(f.name, px, py - dh / 2 - 8);
-        x.restore();
-      }
-    }
-  }
-  function loop(now) {
-    var gameOn = !document.getElementById('game').hidden;
-    sizeOv(gameOn ? ovGame : ovPrev);
-    drawField(gameOn ? ovGame : ovPrev, now);
-    var remote = 0;
-    for (var i = 0; i < pool.length; i++) if (pool[i].owner !== selfId) remote++;
-    var txt = remote ? ('Общее поле: ' + remote + ' 🐟 друзей') : '';
-    [ovGame, ovPrev].forEach(function (o) { if (o) { o.tag.hidden = !txt; o.tag.textContent = txt; } });
-    requestAnimationFrame(loop);
-  }
-
-  /* ---------- сжатие и отправка своей рыбки ---------- */
-  function compress(src, cb) {
-    var im = new Image();
-    im.onload = function () {
-      var k = Math.min(1, 120 / Math.max(im.width, im.height));
-      var c = mkc(im.width * k, im.height * k);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      var u = null;
-      try { u = c.toDataURL('image/webp', 0.72); } catch (e) { }
-      if (!u || u.indexOf('data:image/webp') !== 0) u = c.toDataURL('image/png');
-      cb(u);
-    };
-    im.onerror = function () { cb(null); };
-    im.src = src;
-  }
-
-  var selfId = 'me' + Math.floor(Math.random() * 1e6);
-  var SELF_ID_PLACEHOLDER = selfId;
-  var myName = 'Охотник', myColor = '#a8e830';
-  try {
-    var cfg = JSON.parse(localStorage.getItem(LS_KEY_C) || '{}');
-    if (cfg.nick) myName = cfg.nick;
-    if (cfg.myColor) myColor = cfg.myColor;
-  } catch (e) { }
-
-  var sendFish = null, sendKick = null, room = null, curCode = '';
-  var dyn = null; try { dyn = new Function('u', 'return import(u)'); } catch (e) { }
-
-  function broadcast(entry) { if (sendFish) { try { sendFish(entry); } catch (e) { } } }
-  function pushPool(entry) {
-    for (var i = 0; i < pool.length; i++) if (pool[i].id === entry.id) return;
-    pool.push(entry); savePool();
-    if (entry.owner !== selfId) addField(entry);
-  }
-
-  function join(code) {
-    if (!dyn) return;
-    var urls = ['https://esm.sh/trystero@0.21.5/nostr', 'https://esm.sh/trystero/nostr', 'https://esm.sh/trystero/mqtt'];
-    (function go(i) {
-      if (i >= urls.length) return;
-      var p; try { p = dyn(urls[i]); } catch (e) { go(i + 1); return; }
-      if (!p || !p.then) { go(i + 1); return; }
-      p.then(function (m) {
-        if (!m || !m.joinRoom) { go(i + 1); return; }
-        selfId = m.selfId || selfId;
-        room = m.joinRoom({ appId: 'catfish-common-field-v1' }, 'field-' + code);
-        var a1 = room.makeAction('fish'), a2 = room.makeAction('kick');
-        sendFish = a1[0]; sendKick = a2[0];
-        a1[1](function (d) { if (d && d.url && d.id) pushPool(d); });
-        a2[1](function (d) { if (d && isFinite(d.x) && isFinite(d.y)) scatter(d.x, d.y); });
-        room.onPeerJoin(function () {
-          pool.slice(-MAX_POOL).forEach(function (e, idx) { setTimeout(function () { broadcast(e); }, 120 * idx); });
-        });
-      }).catch(function () { go(i + 1); });
-    })(0);
-  }
-  function leave() { if (room) { try { room.leave(); } catch (e) { } room = null; sendFish = null; sendKick = null; } }
-
-  function getCode() {
-    var t = document.getElementById('codeBig');
-    var v = t ? t.textContent.trim() : '';
-    if (v && v !== '—') return v;
-    var i = document.getElementById('roomIn');
-    if (i && i.value) return i.value.trim().toUpperCase();
-    try { var q = new URLSearchParams(location.search).get('room'); if (q) return q.toUpperCase(); } catch (e) { }
-    return '';
-  }
-  setInterval(function () {
-    var c = getCode();
-    if (c !== curCode) { curCode = c; leave(); if (c) join(c); }
-  }, 1500);
-
-  /* замечаем НОВУЮ свою рыбку в коллекции и шлём её всем */
-  var lastSig = '';
-  setInterval(function () {
-    var list = [];
-    try { list = (JSON.parse(localStorage.getItem(LS_KEY_C) || '{}').fishImgs) || []; } catch (e) { }
-    var sig = list.length + ':' + (list[list.length - 1] || '').slice(-24);
-    if (sig === lastSig) return;
-    var grew = lastSig && list.length > parseInt(lastSig, 10);
-    lastSig = sig;
-    if (!grew || !list.length) return;
-    var url = list[list.length - 1];
-    for (var i = 0; i < pool.length; i++) if (pool[i].src === url) return;
-    compress(url, function (small) {
-      if (!small) return;
-      var entry = { id: selfId + '-' + Date.now().toString(36), url: small, src: url, owner: selfId, name: myName, color: myColor };
-      pushPool(entry); broadcast(entry);
-    });
-  }, 1200);
-
-  /* свои и чужие пинки трясут общее поле */
-  window.addEventListener('pointerdown', function (e) {
-    if (!sendKick) return;
-    var gameOn = !document.getElementById('game').hidden;
-    var o = gameOn ? ovGame : ovPrev;
-    if (!o || !o.w) return;
-    var r = o.p.getBoundingClientRect();
-    var nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
-    if (nx < 0 || ny < 0 || nx > 1 || ny > 1) return;
-    scatter(nx, ny);
-    try { sendKick({ x: nx, y: ny }); } catch (e2) { }
-  }, true);
-
-  requestAnimationFrame(loop);
 })();
 </script>
 </body>
