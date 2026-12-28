@@ -2381,5 +2381,229 @@ function Pad(canvas) {
   window.__ok = true;
 })();
 </script>
+<!-- ================= ОБЩЕЕ ПОЛЕ РЫБОК · дописываемый блок ================= -->
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var TAU = Math.PI * 2;
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function mkc(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; }
+
+  var POOL_KEY = 'catfish.pool.v1';
+  var LS_KEY_C = 'catfish.v7';
+  var MAX_POOL = 10;
+  var pool = [];
+  try { pool = JSON.parse(localStorage.getItem(POOL_KEY) || '[]') || []; } catch (e) { pool = []; }
+  if (!Array.isArray(pool)) pool = [];
+  function savePool() { try { localStorage.setItem(POOL_KEY, JSON.stringify(pool.slice(-MAX_POOL))); } catch (e) { } }
+
+  var st = document.createElement('style');
+  st.textContent = '#stage,#game{position:relative}.cf-tag{position:absolute;right:10px;top:10px;z-index:3;padding:6px 11px;border-radius:999px;background:rgba(5,16,32,.72);border:1px solid rgba(168,232,48,.45);color:#d3ff8a;font:800 11px system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(6px)}#stage .cf-tag{top:auto;bottom:44px}';
+  document.head.appendChild(st);
+
+  function mkOverlay(parentId) {
+    var p = document.getElementById(parentId); if (!p) return null;
+    var c = document.createElement('canvas');
+    c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
+    p.appendChild(c);
+    var tag = document.createElement('span'); tag.className = 'cf-tag'; tag.hidden = true; p.appendChild(tag);
+    return { c: c, x: c.getContext('2d'), w: 0, h: 0, p: p, tag: tag };
+  }
+  var ovGame = mkOverlay('game'), ovPrev = mkOverlay('stage');
+  function sizeOv(o) {
+    if (!o) return;
+    var r = o.p.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+    if (w < 10 || h < 10) return;
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    o.w = w; o.h = h; o.c.width = w * d; o.c.height = h * d; o.x.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  /* ---------- рыбки общего поля ---------- */
+  var field = [];
+  var imgOf = {};
+  function getImg(src) { var im = imgOf[src]; if (!im) { im = new Image(); im.src = src; imgOf[src] = im; } return im; }
+  function addField(entry) {
+    if (!entry || !entry.url) return;
+    for (var i = 0; i < field.length; i++) if (field[i].id === entry.id) return;
+    field.push({
+      id: entry.id, img: getImg(entry.url), owner: entry.owner || '', name: entry.name || 'Гость', color: entry.color || '#a8e830',
+      x: rnd(0.15, 0.85), y: rnd(0.2, 0.75), heading: rnd(0, TAU), tH: 0, speed: rnd(0.05, 0.11), tS: 0.08,
+      turnT: rnd(0.5, 2), phase: rnd(0, TAU), r: 0.055, dartT: 0, curve: 0, born: performance.now()
+    });
+  }
+  pool.forEach(function (e) { if (e.owner !== SELF_ID_PLACEHOLDER) addField(e); });
+
+  function scatter(nx, ny) {
+    for (var i = 0; i < field.length; i++) {
+      var f = field[i], dx = f.x - nx, dy = f.y - ny, rr = 0.16;
+      if (dx * dx + dy * dy < rr * rr) {
+        f.heading = Math.atan2(dy, dx) + rnd(-0.3, 0.3); f.tH = f.heading;
+        f.dartT = rnd(0.4, 0.7); f.speed = rnd(0.35, 0.6); f.curve = rnd(-1, 1);
+      }
+    }
+  }
+
+  var t0 = performance.now();
+  function drawField(o, now) {
+    if (!o || !o.w) return;
+    var x = o.x, t = (now - t0) / 1000;
+    x.clearRect(0, 0, o.w, o.h);
+    for (var i = 0; i < field.length; i++) {
+      var f = field[i];
+      f.turnT -= 0.016;
+      if (f.turnT <= 0) { f.turnT = rnd(0.8, 2.4); f.tH = f.heading + rnd(-1.4, 1.4); f.tS = rnd(0.05, 0.11); }
+      if (f.dartT > 0) { f.dartT -= 0.016; f.heading += f.curve * 0.016; f.speed += (0.08 - f.speed) * 0.05; }
+      else f.speed += (f.tS - f.speed) * 0.03;
+      var d = ((f.tH - f.heading + Math.PI * 3) % TAU) - Math.PI; f.heading += d * 0.04;
+      f.x += Math.cos(f.heading) * f.speed * 0.016;
+      f.y += Math.sin(f.heading) * f.speed * 0.016 + Math.sin(t * 1.6 + f.phase) * 0.0004;
+      if (f.x < 0.06) { f.x = 0.06; f.heading = Math.PI - f.heading; f.tH = f.heading; }
+      if (f.x > 0.94) { f.x = 0.94; f.heading = Math.PI - f.heading; f.tH = f.heading; }
+      if (f.y < 0.1) { f.y = 0.1; f.heading = -f.heading; f.tH = f.heading; }
+      if (f.y > 0.9) { f.y = 0.9; f.heading = -f.heading; f.tH = f.heading; }
+
+      var im = f.img;
+      if (!im.complete || !im.naturalWidth) continue;
+      var px = f.x * o.w, py = f.y * o.h;
+      var dw = o.w * f.r * 2.6, dh = dw * im.height / im.width;
+      if (dh > o.h * 0.3) { dh = o.h * 0.3; dw = dh * im.width / im.height; }
+      var dir = Math.cos(f.heading) >= 0 ? 1 : -1;
+      var wig = Math.sin(t * 6 + f.phase);
+      x.save(); x.translate(px, py); x.scale(dir, 1); x.rotate(wig * 0.08); x.scale(1, 1 + wig * 0.05);
+      x.globalAlpha = 0.35; x.shadowColor = f.color; x.shadowBlur = 18;
+      x.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+      x.shadowBlur = 0; x.globalAlpha = 1;
+      x.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+      x.restore();
+      var age = (now - f.born) / 1000;
+      if (age < 4) {
+        x.save(); x.globalAlpha = clamp(1 - (age - 2.6) / 1.4, 0, 1);
+        x.font = '800 11px system-ui,sans-serif'; x.textAlign = 'center';
+        x.lineWidth = 3; x.strokeStyle = 'rgba(4,10,22,.85)'; x.strokeText(f.name, px, py - dh / 2 - 8);
+        x.fillStyle = f.color; x.fillText(f.name, px, py - dh / 2 - 8);
+        x.restore();
+      }
+    }
+  }
+  function loop(now) {
+    var gameOn = !document.getElementById('game').hidden;
+    sizeOv(gameOn ? ovGame : ovPrev);
+    drawField(gameOn ? ovGame : ovPrev, now);
+    var remote = 0;
+    for (var i = 0; i < pool.length; i++) if (pool[i].owner !== selfId) remote++;
+    var txt = remote ? ('Общее поле: ' + remote + ' 🐟 друзей') : '';
+    [ovGame, ovPrev].forEach(function (o) { if (o) { o.tag.hidden = !txt; o.tag.textContent = txt; } });
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- сжатие и отправка своей рыбки ---------- */
+  function compress(src, cb) {
+    var im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 120 / Math.max(im.width, im.height));
+      var c = mkc(im.width * k, im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      var u = null;
+      try { u = c.toDataURL('image/webp', 0.72); } catch (e) { }
+      if (!u || u.indexOf('data:image/webp') !== 0) u = c.toDataURL('image/png');
+      cb(u);
+    };
+    im.onerror = function () { cb(null); };
+    im.src = src;
+  }
+
+  var selfId = 'me' + Math.floor(Math.random() * 1e6);
+  var SELF_ID_PLACEHOLDER = selfId;
+  var myName = 'Охотник', myColor = '#a8e830';
+  try {
+    var cfg = JSON.parse(localStorage.getItem(LS_KEY_C) || '{}');
+    if (cfg.nick) myName = cfg.nick;
+    if (cfg.myColor) myColor = cfg.myColor;
+  } catch (e) { }
+
+  var sendFish = null, sendKick = null, room = null, curCode = '';
+  var dyn = null; try { dyn = new Function('u', 'return import(u)'); } catch (e) { }
+
+  function broadcast(entry) { if (sendFish) { try { sendFish(entry); } catch (e) { } } }
+  function pushPool(entry) {
+    for (var i = 0; i < pool.length; i++) if (pool[i].id === entry.id) return;
+    pool.push(entry); savePool();
+    if (entry.owner !== selfId) addField(entry);
+  }
+
+  function join(code) {
+    if (!dyn) return;
+    var urls = ['https://esm.sh/trystero@0.21.5/nostr', 'https://esm.sh/trystero/nostr', 'https://esm.sh/trystero/mqtt'];
+    (function go(i) {
+      if (i >= urls.length) return;
+      var p; try { p = dyn(urls[i]); } catch (e) { go(i + 1); return; }
+      if (!p || !p.then) { go(i + 1); return; }
+      p.then(function (m) {
+        if (!m || !m.joinRoom) { go(i + 1); return; }
+        selfId = m.selfId || selfId;
+        room = m.joinRoom({ appId: 'catfish-common-field-v1' }, 'field-' + code);
+        var a1 = room.makeAction('fish'), a2 = room.makeAction('kick');
+        sendFish = a1[0]; sendKick = a2[0];
+        a1[1](function (d) { if (d && d.url && d.id) pushPool(d); });
+        a2[1](function (d) { if (d && isFinite(d.x) && isFinite(d.y)) scatter(d.x, d.y); });
+        room.onPeerJoin(function () {
+          pool.slice(-MAX_POOL).forEach(function (e, idx) { setTimeout(function () { broadcast(e); }, 120 * idx); });
+        });
+      }).catch(function () { go(i + 1); });
+    })(0);
+  }
+  function leave() { if (room) { try { room.leave(); } catch (e) { } room = null; sendFish = null; sendKick = null; } }
+
+  function getCode() {
+    var t = document.getElementById('codeBig');
+    var v = t ? t.textContent.trim() : '';
+    if (v && v !== '—') return v;
+    var i = document.getElementById('roomIn');
+    if (i && i.value) return i.value.trim().toUpperCase();
+    try { var q = new URLSearchParams(location.search).get('room'); if (q) return q.toUpperCase(); } catch (e) { }
+    return '';
+  }
+  setInterval(function () {
+    var c = getCode();
+    if (c !== curCode) { curCode = c; leave(); if (c) join(c); }
+  }, 1500);
+
+  /* замечаем НОВУЮ свою рыбку в коллекции и шлём её всем */
+  var lastSig = '';
+  setInterval(function () {
+    var list = [];
+    try { list = (JSON.parse(localStorage.getItem(LS_KEY_C) || '{}').fishImgs) || []; } catch (e) { }
+    var sig = list.length + ':' + (list[list.length - 1] || '').slice(-24);
+    if (sig === lastSig) return;
+    var grew = lastSig && list.length > parseInt(lastSig, 10);
+    lastSig = sig;
+    if (!grew || !list.length) return;
+    var url = list[list.length - 1];
+    for (var i = 0; i < pool.length; i++) if (pool[i].src === url) return;
+    compress(url, function (small) {
+      if (!small) return;
+      var entry = { id: selfId + '-' + Date.now().toString(36), url: small, src: url, owner: selfId, name: myName, color: myColor };
+      pushPool(entry); broadcast(entry);
+    });
+  }, 1200);
+
+  /* свои и чужие пинки трясут общее поле */
+  window.addEventListener('pointerdown', function (e) {
+    if (!sendKick) return;
+    var gameOn = !document.getElementById('game').hidden;
+    var o = gameOn ? ovGame : ovPrev;
+    if (!o || !o.w) return;
+    var r = o.p.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+    if (nx < 0 || ny < 0 || nx > 1 || ny > 1) return;
+    scatter(nx, ny);
+    try { sendKick({ x: nx, y: ny }); } catch (e2) { }
+  }, true);
+
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
